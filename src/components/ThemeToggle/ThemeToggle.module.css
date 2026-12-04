@@ -1,0 +1,31 @@
+.toggle {
+  position: fixed;
+  top: var(--space-lg);
+  right: var(--space-lg);
+  z-index: 10;
+  display: flex;
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-bg-default);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-md);
+}
+
+.swatch {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform var(--transition-hover);
+}
+
+.swatch:hover {
+  transform: scale(1.1);
+}
+
+.active {
+  border-color: var(--color-text);
+}

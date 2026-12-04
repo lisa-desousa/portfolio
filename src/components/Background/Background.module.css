@@ -3,9 +3,17 @@
   inset: 0;
   z-index: -1;
   overflow: hidden;
-  background-image: var(--color-gradient);
-  background-size: 300%;
-  animation: bg-animation 20s infinite alternate;
+  background-image: var(--color-gradient-bg);
+  background-size: 200%;
+  animation: bg-animation 50s infinite alternate;
+}
+
+/* slöja över gradienten så att den blir mer diskret */
+.background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-veil);
 }
 
 @keyframes bg-animation {

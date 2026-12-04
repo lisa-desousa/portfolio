@@ -12,6 +12,10 @@ body {
   color: var(--color-text);
 }
 
+a {
+  color: var(--color-accent);
+}
+
 h1 {
   font-family: var(--font-h1);
 }

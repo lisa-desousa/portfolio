@@ -17,11 +17,10 @@
   line-height: 0.5;
   margin: 0 var(--space-2xl);
 
-  background-image: var(--color-gradient);
+  background-image: var(--color-gradient-accent);
   background-clip: text;
-  text-shadow: -6px -6px var(--color-text-inverse);
   background-position: right;
-  background-size: 100%;
+  background-size: 200%;
   color: transparent;
   animation:
     bg-animation 20s infinite alternate,

@@ -1,24 +1,18 @@
 @import "./fonts.css";
 
 :root {
-  /* Colors */
-  --color-bg-default: #f7f8fa;
-  --color-gradient: linear-gradient(
-    45deg,
-    #845ec2,
-    #d65db1,
-    #ff6f91,
-    #ff9671,
-    #ffc75f,
-    #f9f871
-  );
-  --color-text: #590031;
+  /* Colors – standardtema: Peach & lavender */
+  --color-bg-default: rgba(255, 255, 255, 0.78);
+  --color-gradient-bg: linear-gradient(45deg, #fbc2eb, #a6c1ee, #fdcbb8);
+  --color-gradient-accent: linear-gradient(45deg, #e2729b, #8a7ee6, #f08a6c);
+  --color-veil: rgba(255, 255, 255, 0.5);
+  --color-text: #3b2a4a;
   --color-text-inverse: #ffffff;
-  --color-text-hover: #1e0010;
-  --color-accent: #ff6831;
-  --color-border: #cccccc;
-  --color-shadow: rgba(0, 0, 0, 0.22);
-  --color-shadow-hover: rgba(0, 0, 0, 0.3);
+  --color-text-hover: #24182f;
+  --color-accent: #e2729b;
+  --color-cta-end: var(--color-text);
+  --color-shadow: rgba(0, 0, 0, 0.08);
+  --color-shadow-hover: rgba(0, 0, 0, 0.14);
 
   /* Spacing */
   --space-xs: 4px;
@@ -41,8 +35,8 @@
   --radius-pill: 180px;
 
   /* Shadows */
-  --shadow-md: -8px 8px 2px var(--color-shadow);
-  --shadow-md-hover: -8px 8px 1px var(--color-shadow-hover);
+  --shadow-md: 0 8px 30px var(--color-shadow);
+  --shadow-md-hover: 0 12px 36px var(--color-shadow-hover);
 
   /* Typography */
   --font-h1: "NKG-book";
@@ -60,4 +54,28 @@
   --duration-entrance: 0.8s ease-out forwards;
   --duration-focus: 1s ease-out forwards;
   --duration-fade: 1s ease-out;
+}
+
+/* Teman – skriver bara över färgerna, sätts med data-theme på <html> */
+[data-theme="sage"] {
+  --color-gradient-bg: linear-gradient(45deg, #d8e2c9, #b7c9a8, #f1e3c8);
+  --color-gradient-accent: linear-gradient(45deg, #6b8f71, #a3b18a, #c9a26b);
+  --color-text: #2f3a2f;
+  --color-text-hover: #1a221a;
+  --color-accent: #6b8f71;
+}
+
+[data-theme="plum"] {
+  color-scheme: dark;
+  --color-bg-default: rgba(34, 28, 44, 0.72);
+  --color-gradient-bg: linear-gradient(45deg, #5b3a6e, #2f3f6b, #6b3f4a);
+  --color-gradient-accent: linear-gradient(45deg, #fbc2eb, #a6c1ee, #fdcbb8);
+  --color-veil: rgba(21, 18, 28, 0.5);
+  --color-text: #f3e9f1;
+  --color-text-inverse: #15121c;
+  --color-text-hover: #ffffff;
+  --color-accent: #f2a3c0;
+  --color-cta-end: #a6c1ee;
+  --color-shadow: rgba(0, 0, 0, 0.35);
+  --color-shadow-hover: rgba(0, 0, 0, 0.5);
 }

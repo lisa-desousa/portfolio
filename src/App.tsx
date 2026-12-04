@@ -1,4 +1,5 @@
 import Background from "./components/Background/Background.tsx";
+import ThemeToggle from "./components/ThemeToggle/ThemeToggle.tsx";
 import Hero from "./sections/Hero/Hero.tsx";
 import About from "./sections/About/About.tsx";
 import Projects from "./sections/Projects/Projects.tsx";
@@ -20,6 +21,7 @@ function App() {
   return (
     <>
       <Background />
+      <ThemeToggle />
       <Hero />
       <About />
       <Projects />
