@@ -1,0 +1,20 @@
+/* knapparna uppe till höger (språk + tema) */
+.controls {
+  position: fixed;
+  top: var(--space-lg);
+  right: var(--space-lg);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  transition:
+    transform var(--transition-hover),
+    opacity var(--transition-hover);
+}
+
+/* göms när man scrollar nedåt: flyttas upp ovanför skärmkanten */
+.hidden {
+  transform: translateY(calc(-100% - var(--space-lg)));
+  opacity: 0;
+  pointer-events: none;
+}

@@ -60,6 +60,13 @@
   --duration-fade: 1s ease-out;
 }
 
+/* mindre avstånd mellan sektioner på mobil */
+@media (max-width: 768px) {
+  :root {
+    --space-section: 60px;
+  }
+}
+
 /* Teman – skriver bara över färgerna, sätts med data-theme på <html>.
    Måste ligga efter blocket ovan: samma specificitet, så det som kommer sist vinner. */
 [data-theme="sage"] {

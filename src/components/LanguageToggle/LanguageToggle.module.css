@@ -1,0 +1,29 @@
+.toggle {
+  composes: surface from "../../styles/surface.module.css";
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  /* samma höjd som temaknapparnas ruta: 28px knappar + 2 * 8px padding */
+  height: 44px;
+  padding: 0 var(--space-lg);
+  border: none;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-header);
+  letter-spacing: var(--letter-spacing-header);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: transform var(--transition-hover);
+}
+
+.toggle:hover {
+  transform: scale(1.05);
+}
+
+/* språket som inte är valt tonas ner */
+.toggle span {
+  opacity: 0.45;
+}
+
+.toggle .active {
+  opacity: 1;
+}

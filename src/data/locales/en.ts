@@ -1,0 +1,44 @@
+import type { Translations } from "../../types/TranslationsType";
+
+export const en: Translations = {
+  switchLanguage: "Switch language to Swedish",
+  sections: {
+    projects: "Projects",
+    contact: "Contact",
+  },
+  about: {
+    description:
+      "Web development student focused on modern front-end development and the JavaScript ecosystem. I have experience independently taking projects from idea to launch - from design in Figma to system architecture, development in React/Next.js and deployment with SEO optimization. On top of that, I have an interdisciplinary academic background that gives me a particularly strong understanding of UX, interaction design and user behavior.",
+  },
+  projects: {
+    1: {
+      title: "Cadesto Fastigheter",
+      description:
+        "Cadesto is a property company focused on offering modern and sustainable housing. The website was designed and built from scratch based on the company's requirements, using technologies such as Next.js, Tailwind and Sanity.",
+      linkText: "Visit the site",
+    },
+    2: {
+      title: "Rick & Morty App",
+      description:
+        "A mobile app built with React Native, Expo Router and TypeScript. The app lets users browse characters from the show Rick & Morty, view details, save favorites and search/filter characters.",
+      linkText: "GitHub repo",
+    },
+    3: {
+      title: "DogApp",
+      description:
+        "DogApp is a full-stack application built with React, Express and MySQL, among others. It was made as a group project with the aim of developing collaboration skills and agile methodology.",
+      linkText: "Visit the site",
+    },
+    4: {
+      title: "Backend with Express",
+      description:
+        "Database design and backend development with Express and MySQL. The project was based on the 'Cinema' domain and aimed to build a REST API that handles data related to movies, auditoriums and screenings.",
+      linkText: "GitHub repo",
+    },
+  },
+  projectImageAlt: (title) => `Screenshot of ${title}`,
+  contact: {
+    email: "Email",
+    phone: "Phone",
+  },
+};

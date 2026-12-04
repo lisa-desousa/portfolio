@@ -10,23 +10,27 @@
 }
 
 .title {
-  --hero-margin: var(--space-2xl);
   --hero-indent: 1.5em;
-  /* bredden på den längsta raden ("DEVELOPER" + indrag) mätt i em, +5% marginal.
-     Ändras texten eller indraget måste detta tal räknas om. */
-  --hero-width-em: 8.8;
+  /* bredden på den längsta raden ("DEVELOPER" + indrag) i em, uppmätt i webbläsaren:
+     "DEVELOPER" = 6.894em minus avståndet efter sista bokstaven (0.05em) = 6.844em,
+     + indrag 1.5em = 8.344em, + liten marginal så att den aldrig orsakar sidscroll.
+     Ändras texten, typsnittet, letter-spacing eller indraget måste detta tal räknas om. */
+  --hero-width-em: 8.36;
 
-  /* rubriken fyller den bredd den har, max --font-size-hero-max */
+  /* rubriken fyller hela bredden, max --font-size-hero-max */
   font-size: clamp(
     1.75rem,
-    (100cqi - 2 * var(--hero-margin)) / var(--hero-width-em),
+    100cqi / var(--hero-width-em),
     var(--font-size-hero-max)
   );
   line-height: 1;
   text-transform: uppercase;
   letter-spacing: var(--letter-spacing-hero);
-  /* samma vänsterkant som texten i about-rutan */
-  margin: 0 var(--hero-margin);
+  /* ingen sidomarginal: vänsterkanten linjerar med kanten på about-rutan */
+  margin: 0;
+  /* Safari klipper gradient-texten vid elementets kant och bokstäverna sticker upp
+     ovanför line-height 1, så padding ger gradienten plats */
+  padding-block: 0.1em;
   display: flex;
   flex-direction: column;
   /* em gör att avstånden växer och krymper med texten */
@@ -49,13 +53,19 @@
   padding-left: var(--hero-indent);
 }
 
-/* mobil: ingen sidomarginal och mindre indrag, så att rubriken kan bli större */
+/* mobil: mindre indrag så att rubriken kan bli större, och lägre höjd så att
+   det inte blir så mycket tom yta runt den */
 @media (max-width: 768px) {
+  .container {
+    min-height: 40svh;
+    /* luft ovanför rubriken så att den inte hamnar under knapparna uppe till höger (ca 64px ner) */
+    padding-top: calc(var(--space-4xl) + var(--space-md));
+  }
+
   .title {
-    --hero-margin: 0px;
     --hero-indent: 0.75em;
-    /* mindre indrag ger en smalare rad */
-    --hero-width-em: 8;
+    /* 6.844em + indrag 0.75em = 7.594em, + liten marginal */
+    --hero-width-em: 7.61;
   }
 }
 

@@ -1,19 +1,22 @@
 import { FaEnvelope, FaGithub, FaLinkedin, FaPhone } from "react-icons/fa";
 import Section from "../../components/Section/Section.tsx";
 import { contactInfo } from "../../data/ContactInfo.ts";
+import { useLanguage } from "../../i18n/LanguageContext.ts";
 import styles from "./Contact.module.css";
 
 export default function Contact() {
+  const { t } = useLanguage();
+
   return (
-    <Section id="contact" title="Kontakt" className={styles.section}>
+    <Section id="contact" title={t.sections.contact} className={styles.section}>
       <div className={styles.links}>
         <a href={`mailto:${contactInfo.email}`} className={styles.link}>
           <FaEnvelope />
-          Email
+          {t.contact.email}
         </a>
         <a href={`tel:${contactInfo.phone}`} className={styles.link}>
           <FaPhone />
-          Mobil
+          {t.contact.phone}
         </a>
         <a
           href={contactInfo.linkedin}

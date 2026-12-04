@@ -1,9 +1,6 @@
 .toggle {
   composes: surface from "../../styles/surface.module.css";
-  position: fixed;
-  top: var(--space-lg);
-  right: var(--space-lg);
-  z-index: 10;
+  /* placeringen sköts av Controls, som håller både tema- och språkknappen */
   display: flex;
   gap: var(--space-sm);
   padding: var(--space-sm);
