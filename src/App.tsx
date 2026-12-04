@@ -1,10 +1,8 @@
-import Hero from "./components/Hero/Hero.tsx";
-import About from "./components/Hero/About.tsx";
-import ProjectSection from "./components/Projects/ProjectSection.tsx";
-import ContactInfo from "./components/Contact/ContactSection.tsx";
-import { aboutData } from "./data/About.ts";
-import { contactInfo } from "./data/ContactInfo.ts";
 import Background from "./components/Background/Background.tsx";
+import Hero from "./sections/Hero/Hero.tsx";
+import About from "./sections/About/About.tsx";
+import Projects from "./sections/Projects/Projects.tsx";
+import Contact from "./sections/Contact/Contact.tsx";
 
 //Vilka delar vill jag ha med?
 //Struktur: en sida, navbar scrollar ner till de olika sektionerna. Lite snygga scroll-animationer. Diskreta hover-animationer.
@@ -16,17 +14,16 @@ import Background from "./components/Background/Background.tsx";
 //3. Kontaktinfo
 
 //4. CV? Arbetserfarenheter? Mer text kring mig? Prio 2.
-function App() {
-  const { name, description } = aboutData;
-  const contactInfoData = contactInfo;
 
+//Ny sektion: skapa en mapp i sections/ som använder <Section>, och lägg till den här nedan.
+function App() {
   return (
     <>
       <Background />
       <Hero />
-      <About name={name} description={description} />
-      <ProjectSection />
-      <ContactInfo {...contactInfoData} />
+      <About />
+      <Projects />
+      <Contact />
     </>
   );
 }

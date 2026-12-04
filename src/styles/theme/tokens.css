@@ -25,11 +25,13 @@
   --space-sm: 8px;
   --space-md: 12px;
   --space-lg: 16px;
+  --space-xl: 20px;
   --space-2xl: 32px;
   --space-3xl: 50px;
   --space-4xl: 60px;
   --space-5xl: 80px;
   --space-6xl: 150px;
+  --space-section: 100px;
 
   /* Radius */
   --radius-sm: 4px;

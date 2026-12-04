@@ -1,73 +1,31 @@
-# React + TypeScript + Vite
+# Portfolio – Lisa de Sousa Mestre
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+My personal portfolio, where I introduce myself and showcase a selection of projects
+I have built during my web developer education.
 
-Currently, two official plugins are available:
+**Live:** https://lisa-desousa.github.io/portfolio/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## About the project
 
-## React Compiler
+The portfolio is a single-page application that I designed and built from scratch.
+The goal was a site with a clear personality: an animated gradient that appears in both
+the background and the heading, subtle hover effects, and project cards that slide in as you scroll.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+- **React + TypeScript** – component-based and typed
+- **Vite** – development environment and build
+- **CSS Modules** – styles scoped to each component
+- **GitHub Pages** – hosting
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Technical choices
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- **Design tokens:** colors, spacing, fonts and animation timings are collected as
+  CSS variables, giving the whole site a consistent look.
+- **Scroll-driven animations in pure CSS** (`animation-timeline: view()`), with no JavaScript
+  or external libraries.
+- **Content separated from presentation:** texts, projects and contact details live as
+  typed data, so the components are only responsible for how the content is displayed.
+- **Reusable section structure:** every part of the page is built on the same
+  `Section` component, which makes it easy to extend the page with new parts.
+- **Custom fonts** (Neue Konstant Grotesk, Ranade, Archivo), loaded locally.

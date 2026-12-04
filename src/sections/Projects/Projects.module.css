@@ -1,9 +1,5 @@
-.section {
+.grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 30px;
-}
-
-.title {
-  margin-top: 100px;
+  gap: var(--space-2xl);
 }

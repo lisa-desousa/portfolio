@@ -3,12 +3,14 @@
   max-width: 350px;
   border-radius: var(--radius-rounded);
   padding: 0 var(--space-5xl);
-  margin: var(--space-3xl) auto;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: var(--space-3xl);
   display: flex;
   flex-direction: column;
 }
 
-p,
-a {
-  margin: 6px 0;
+.section p,
+.section a {
+  margin: var(--space-sm) 0;
 }

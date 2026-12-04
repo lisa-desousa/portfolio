@@ -15,7 +15,7 @@
   text-transform: uppercase;
   letter-spacing: var(--letter-spacing-heading);
   line-height: 0.5;
-  margin: 0 30px;
+  margin: 0 var(--space-2xl);
 
   background-image: var(--color-gradient);
   background-clip: text;

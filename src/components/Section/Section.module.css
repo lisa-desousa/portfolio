@@ -1,0 +1,4 @@
+/* avstånd mellan sektioner, sätts bara när en sektion följer en annan */
+.section + .section {
+  margin-top: var(--space-section);
+}
