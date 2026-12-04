@@ -1,26 +1,32 @@
 @import "./theme/tokens.css";
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
-html,
 body {
   margin: 0;
-  padding: 0 var(--space-2xl);
+  /* sidomarginal + luft under sista sektionen */
+  padding: 0 var(--space-4xl) var(--space-3xl);
   font-family: var(--font-body);
+  /* typsnitten finns bara i en vikt, så webbläsarens fejkade fetstil/kursiv stängs av */
+  font-synthesis: none;
   color: var(--color-text);
   letter-spacing: var(--letter-spacing-body);
 }
 
 a {
-  color: var(--color-accent);
+  color: var(--color-accent-strong);
 }
 
-/* typsnitten finns bara i en vikt, så webbläsarens fejkade fetstil stängs av */
 h1 {
   font-family: var(--font-h1);
-  font-weight: normal;
 }
 
 h2,
@@ -29,25 +35,32 @@ h4,
 h5,
 h6 {
   font-family: var(--font-header);
-  font-weight: normal;
   letter-spacing: var(--letter-spacing-header);
-  /* tar bort typsnittets extra luft ovanför och under bokstäverna */
-  text-box: trim-both cap alphabetic;
-  /* typsnittets cap-mått är lägre än bokstäverna, så de sticker upp lite – detta kompenserar */
-  padding-top: 0.065em;
-  margin-top: var(--space-sm);
+  margin-top: 0;
+}
+
+/* tar bort typsnittets extra luft ovanför och under bokstäverna.
+   Typsnittets cap-mått är lägre än bokstäverna, så de sticker upp lite – padding kompenserar.
+   Bara där text-box stöds, annars blir paddingen bara extra luft. */
+@supports (text-box: trim-both cap alphabetic) {
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-box: trim-both cap alphabetic;
+    padding-top: 0.065em;
+  }
 }
 
 @media (max-width: 1024px) {
-  html,
   body {
-    padding: 0 var(--space-md);
+    padding-inline: var(--space-xl);
   }
 }
 
 @media (max-width: 768px) {
-  html,
   body {
-    padding: 0 var(--space-xs);
+    padding-inline: var(--space-sm);
   }
 }

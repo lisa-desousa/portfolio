@@ -1,11 +1,10 @@
 .card {
+  composes: surface from "../../styles/surface.module.css";
   border-radius: var(--radius-lg);
-  background-color: var(--color-bg-default);
-  backdrop-filter: blur(8px);
   padding: var(--space-xl);
-  box-shadow: var(--shadow-md);
   font-size: var(--font-size-base);
-  min-height: 500px;
+  /* 500px innehåll + padding (box-sizing: border-box räknar in paddingen) */
+  min-height: 540px;
   display: flex;
   flex-direction: column;
   opacity: 0;
@@ -14,10 +13,6 @@
   animation-delay: calc(var(--i) * 0.3s);
   animation-timeline: view();
   animation-range: entry cover 40%;
-}
-
-.card h3 {
-  margin-top: 0;
 }
 
 .card:hover {
@@ -43,7 +38,7 @@
 .link {
   background-image: linear-gradient(
     90deg,
-    var(--color-accent),
+    var(--color-accent-strong),
     var(--color-cta-end)
   );
   background-size: 300%;

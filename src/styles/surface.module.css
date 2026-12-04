@@ -1,0 +1,8 @@
+/* Gemensam "glasyta" för rutor som ligger ovanpå bakgrunden.
+   Används med composes: surface from "…/styles/surface.module.css";
+   Innehåller bara det som alla rutor delar, så att inget behöver skrivas över. */
+.surface {
+  background-color: var(--color-bg-default);
+  backdrop-filter: var(--blur-surface);
+  box-shadow: var(--shadow-md);
+}

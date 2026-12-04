@@ -12,13 +12,17 @@
 .title {
   --hero-margin: var(--space-2xl);
   --hero-indent: 1.5em;
+  /* bredden på den längsta raden ("DEVELOPER" + indrag) mätt i em, +5% marginal.
+     Ändras texten eller indraget måste detta tal räknas om. */
+  --hero-width-em: 8.8;
 
-  /* rubriken fyller den bredd den har: bredden delat med "DEVELOPER" + indrag i em (+5% marginal), max --font-size-hero-max */
+  /* rubriken fyller den bredd den har, max --font-size-hero-max */
   font-size: clamp(
     1.75rem,
-    (100cqi - 2 * var(--hero-margin)) / 8.8,
+    (100cqi - 2 * var(--hero-margin)) / var(--hero-width-em),
     var(--font-size-hero-max)
   );
+  line-height: 1;
   text-transform: uppercase;
   letter-spacing: var(--letter-spacing-hero);
   /* samma vänsterkant som texten i about-rutan */
@@ -36,15 +40,9 @@
   animation:
     bg-animation 20s infinite alternate,
     fadeOut var(--duration-fade);
-  animation-timeline: view();
-  animation-range: exit;
-}
-
-.upper,
-.lower {
-  font-size: inherit;
-  line-height: 1;
-  margin: 0;
+  /* gradienten rör sig över tid (auto), utfadningen styrs av scroll (view) */
+  animation-timeline: auto, view();
+  animation-range: normal, exit;
 }
 
 .lower {
@@ -56,7 +54,8 @@
   .title {
     --hero-margin: 0px;
     --hero-indent: 0.75em;
-    font-size: clamp(1.75rem, 100cqi / 8, var(--font-size-hero-max));
+    /* mindre indrag ger en smalare rad */
+    --hero-width-em: 8;
   }
 }
 

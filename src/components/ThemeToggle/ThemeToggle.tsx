@@ -2,16 +2,25 @@ import { useEffect, useState } from "react";
 import { themes } from "../../data/Themes.ts";
 import styles from "./ThemeToggle.module.css";
 
-export default function ThemeToggle() {
-  const [theme, setTheme] = useState(
-    () => localStorage.getItem("theme") ?? themes[0].id,
-  );
+// sparat val används bara om temat fortfarande finns, annars standardtemat
+function getInitialTheme() {
+  const saved = localStorage.getItem("theme");
+  return themes.find((t) => t.id === saved)?.id ?? themes[0].id;
+}
 
-  // sätter temat på <html> och sparar valet till nästa besök
+export default function ThemeToggle() {
+  const [theme, setTheme] = useState(getInitialTheme);
+
+  // sätter temat på <html>
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    localStorage.setItem("theme", theme);
   }, [theme]);
+
+  // sparas bara när besökaren själv väljer, så att ett ändrat standardtema slår igenom
+  function selectTheme(id: string) {
+    setTheme(id);
+    localStorage.setItem("theme", id);
+  }
 
   return (
     <div className={styles.toggle}>
@@ -19,12 +28,13 @@ export default function ThemeToggle() {
         <button
           key={t.id}
           type="button"
+          // data-theme ger knappen temats färger från tokens.css
+          data-theme={t.id}
           className={`${styles.swatch} ${t.id === theme ? styles.active : ""}`}
-          style={{ backgroundImage: t.swatch }}
           title={t.label}
           aria-label={t.label}
           aria-pressed={t.id === theme}
-          onClick={() => setTheme(t.id)}
+          onClick={() => selectTheme(t.id)}
         />
       ))}
     </div>

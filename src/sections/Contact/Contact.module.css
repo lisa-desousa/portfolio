@@ -1,19 +1,11 @@
 .section {
-  box-sizing: border-box;
+  composes: surface from "../../styles/surface.module.css";
   width: 100%;
   max-width: 600px;
   margin-left: auto;
   margin-right: auto;
-  margin-bottom: var(--space-3xl);
   padding: var(--space-2xl);
   border-radius: var(--radius-xl);
-  background-color: var(--color-bg-default);
-  backdrop-filter: blur(8px);
-  box-shadow: var(--shadow-md);
-}
-
-.section h2 {
-  margin-top: 0;
 }
 
 .links {
@@ -37,6 +29,6 @@
 }
 
 .link:hover {
-  background-color: var(--color-accent);
+  background-color: var(--color-accent-strong);
   color: var(--color-text-inverse);
 }

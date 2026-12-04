@@ -2,7 +2,6 @@
   position: fixed;
   inset: 0;
   z-index: -1;
-  overflow: hidden;
   background-image: var(--color-gradient-bg);
   background-size: 200%;
   animation: bg-animation 50s infinite alternate;

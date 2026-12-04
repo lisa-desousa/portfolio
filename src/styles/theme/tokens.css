@@ -1,19 +1,25 @@
 @import "./fonts.css";
 
-:root {
-  /* Colors – standardtema: Peach & lavender */
+/* Colors – standardtema: Peach & lavender.
+   [data-theme="peach"] behövs så att temaknapparna kan visa peach-färgerna även när ett annat tema är valt. */
+:root,
+[data-theme="peach"] {
   --color-bg-default: rgba(255, 255, 255, 0.78);
   --color-gradient-bg: linear-gradient(45deg, #fbc2eb, #a6c1ee, #fdcbb8);
-  --color-gradient-accent: linear-gradient(45deg, #e2729b, #8a7ee6, #f08a6c);
+  --color-gradient-accent: linear-gradient(45deg, #da4a7f, #7c6fe3, #e44617);
   --color-veil: rgba(255, 255, 255, 0.5);
   --color-text: #3b2a4a;
   --color-text-inverse: #ffffff;
   --color-text-hover: #24182f;
+  /* accent: dekoration (kanter m.m.). accent-strong: text och bakgrund bakom text, klarar WCAG AA */
   --color-accent: #e2729b;
+  --color-accent-strong: #d42c6a;
   --color-cta-end: var(--color-text);
   --color-shadow: rgba(0, 0, 0, 0.08);
   --color-shadow-hover: rgba(0, 0, 0, 0.14);
+}
 
+:root {
   /* Spacing */
   --space-xs: 4px;
   --space-sm: 8px;
@@ -23,27 +29,24 @@
   --space-2xl: 32px;
   --space-3xl: 50px;
   --space-4xl: 60px;
-  --space-5xl: 80px;
-  --space-6xl: 150px;
   --space-section: 100px;
 
   /* Radius */
   --radius-sm: 4px;
-  --radius-md: 8px;
   --radius-lg: 12px;
   --radius-xl: 24px;
   --radius-rounded: 150px;
   --radius-pill: 180px;
 
-  /* Shadows */
+  /* Shadows & effects */
   --shadow-md: 0 8px 30px var(--color-shadow);
   --shadow-md-hover: 0 12px 36px var(--color-shadow-hover);
+  --blur-surface: blur(8px);
 
   /* Typography */
-  --font-h1: "NKG-book";
+  --font-h1: "NKG-Book";
   --font-body: "Ranade-Thin";
   --font-header: "Archivo";
-  --font-size-lg: 1.25rem;
   --font-size-hero-max: 6rem;
   --font-size-base: 16px;
   --letter-spacing-hero: 0.05em;
@@ -51,21 +54,22 @@
   --letter-spacing-body: 0.02em;
 
   /* Transitions & Animations */
-  --transition-mid: 200ms ease;
   --transition-hover: 0.3s ease;
-  --transition-smooth: 0.5s forwards;
   --duration-entrance: 0.8s ease-out forwards;
   --duration-focus: 1s ease-out forwards;
   --duration-fade: 1s ease-out;
 }
 
-/* Teman – skriver bara över färgerna, sätts med data-theme på <html> */
+/* Teman – skriver bara över färgerna, sätts med data-theme på <html>.
+   Måste ligga efter blocket ovan: samma specificitet, så det som kommer sist vinner. */
 [data-theme="sage"] {
   --color-gradient-bg: linear-gradient(45deg, #d8e2c9, #b7c9a8, #f1e3c8);
-  --color-gradient-accent: linear-gradient(45deg, #6b8f71, #a3b18a, #c9a26b);
+  --color-gradient-accent: linear-gradient(45deg, #66886b, #768659, #a2773b);
+  --color-veil: rgba(255, 255, 255, 0.5);
   --color-text: #2f3a2f;
   --color-text-hover: #1a221a;
   --color-accent: #6b8f71;
+  --color-accent-strong: #5b7960;
 }
 
 [data-theme="plum"] {
@@ -78,6 +82,7 @@
   --color-text-inverse: #15121c;
   --color-text-hover: #ffffff;
   --color-accent: #f2a3c0;
+  --color-accent-strong: #f2a3c0;
   --color-cta-end: #a6c1ee;
   --color-shadow: rgba(0, 0, 0, 0.35);
   --color-shadow-hover: rgba(0, 0, 0, 0.5);
