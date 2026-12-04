@@ -3,8 +3,8 @@
   border-radius: var(--radius-lg);
   padding: var(--space-xl);
   font-size: var(--font-size-base);
-  /* 500px innehåll + padding (box-sizing: border-box räknar in paddingen) */
-  min-height: 540px;
+  /* fyller hela rutan i griden, så att alla kort på en rad blir lika höga */
+  height: 100%;
   display: flex;
   flex-direction: column;
   opacity: 0;
@@ -21,21 +21,31 @@
   transition: all var(--transition-hover);
 }
 
-.imageContainer {
-  width: 100%;
-  height: 250px;
-  overflow: hidden;
-  border-radius: var(--radius-sm);
-  margin-top: auto;
+/* tar den lediga höjden, så att länkar och bild alltid ligger längst ner */
+.description {
+  flex: 1;
 }
 
-.image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
 }
 
+/* alla länkknappar: fylld gradient som glider vid hover */
 .link {
+  /* avstånd mellan ikon och text */
+  --link-gap: var(--space-sm);
+  /* avstånd mellan text och pil (när pilen syns) */
+  --chevron-gap: var(--space-lg);
+  width: fit-content;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-rounded);
+  display: flex;
+  align-items: center;
+  gap: var(--link-gap);
+  text-decoration: none;
   background-image: linear-gradient(
     90deg,
     var(--color-accent-strong),
@@ -43,35 +53,37 @@
   );
   background-size: 300%;
   background-position: right;
-  width: fit-content;
   color: var(--color-text-inverse);
-  padding: var(--space-sm) var(--space-lg);
-  border-radius: var(--radius-rounded);
-  margin: var(--space-md) 0;
-  display: flex;
-  align-items: center;
-  gap: var(--space-xl);
-  text-decoration: none;
-  transition: all var(--transition-hover);
-}
-
-.icon {
-  opacity: 0;
-  transform: translateX(-10px);
-  transition: all var(--transition-hover);
-  width: 0;
+  transition: background-position var(--transition-hover);
 }
 
 .link:hover {
   background-position: left;
-  cursor: pointer;
 }
 
-.link:hover .icon {
+/* pilen glider fram vid hover. Bredden animeras med max-width (width: auto går inte att animera).
+   Negativ marginal tar bort gapet när pilen är dold, så att knappen har lika mycket luft på båda sidor. */
+.chevron {
+  flex-shrink: 0;
+  /* chevron-ikonens egen bredd (320/512 av höjden), annars blir det tom yta runt den */
+  width: 0.625em;
+  max-width: 0;
+  margin-left: calc(-1 * var(--link-gap));
+  opacity: 0;
+  transform: translateX(-10px);
+  transition:
+    max-width var(--transition-hover),
+    margin-left var(--transition-hover),
+    opacity var(--transition-hover),
+    transform var(--transition-hover);
+}
+
+.link:hover .chevron {
+  max-width: 0.625em;
+  /* gapet finns redan, marginalen lägger till resten upp till --chevron-gap */
+  margin-left: calc(var(--chevron-gap) - var(--link-gap));
   opacity: 1;
   transform: translateX(0);
-  width: auto;
-  padding-left: var(--space-sm);
 }
 
 @keyframes floatUp {

@@ -13,6 +13,7 @@ import Contact from "./sections/Contact/Contact.tsx";
 // bättre styling på projektkort och grid (de ska alltid linea upp även när deras innehåll har olika höjd). kan va najs att kunna scrolla bland flera bilder i varje kort. att också visa 2-3 featured projects men med en 'visa alla'-knapp som expanderar sektionen. också kunna ha flera länkar på varje kort (repo, sidan, etc)
 // cv sektion -> visa och kunna ladda ner som pdf.
 // mer intressanta scroll animationer, mer som ett flöde där användaren guidas igenom 
+// större page gutter på desktop
 // skojjig ladd-animation
 function App() {
   return (

@@ -1,33 +1,41 @@
 import type { Project } from "../types/ProjectType";
 
-// titel, beskrivning och länktext finns i data/locales (nyckel = id), eftersom de översätts
+const img = (file: string) => `${import.meta.env.BASE_URL}${file}`;
+
+// titel, beskrivning och länktexter finns i data/locales (projekten har nyckel = id),
+// eftersom de översätts
 export const projects: Project[] = [
   {
     id: 1,
-    link: {
-      url: "https://www.cadestofastigheter.se/",
-    },
-    image: `${import.meta.env.BASE_URL}cadesto_mockup.webp`,
+    featured: true,
+    images: [img("cadesto_mockup.webp"), img("cadesto_mockup_2device.webp")],
+    links: [{ type: "site", url: "https://www.cadestofastigheter.se/" }],
   },
   {
     id: 2,
-    link: {
-      url: "https://github.com/lisa-desousa/rick_and_morty_app",
-    },
-    image: `${import.meta.env.BASE_URL}rick_morty_mockup.webp`,
+    featured: true,
+    images: [img("rick_morty_mockup.webp")],
+    links: [
+      {
+        type: "repo",
+        url: "https://github.com/lisa-desousa/rick_and_morty_app",
+      },
+    ],
   },
   {
     id: 3,
-    link: {
-      url: "https://dog-app-thwi.vercel.app/",
-    },
-    image: `${import.meta.env.BASE_URL}dogapp_mockup.webp`,
+    featured: true,
+    images: [img("dogapp_mockup.webp")],
+    links: [{ type: "site", url: "https://dog-app-thwi.vercel.app/" }],
   },
   {
     id: 4,
-    link: {
-      url: "https://github.com/lisa-desousa/f25d_backend_slutprojekt",
-    },
-    image: `${import.meta.env.BASE_URL}backend.webp`,
+    images: [img("backend.webp")],
+    links: [
+      {
+        type: "repo",
+        url: "https://github.com/lisa-desousa/f25d_backend_slutprojekt",
+      },
+    ],
   },
 ];

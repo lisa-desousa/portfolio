@@ -12,8 +12,9 @@ html {
 
 body {
   margin: 0;
-  /* sidomarginal + luft under sista sektionen */
-  padding: 0 var(--space-4xl) var(--space-3xl);
+  /* sidomarginal + luft under sista sektionen.
+     Marginalen växer med skärmen på desktop: minst 60px, 8% av bredden, max 160px */
+  padding: 0 clamp(var(--space-4xl), 8vw, 160px) var(--space-3xl);
   font-family: var(--font-body);
   /* typsnitten finns bara i en vikt, så webbläsarens fejkade fetstil/kursiv stängs av */
   font-synthesis: none;

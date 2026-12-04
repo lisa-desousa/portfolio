@@ -1,0 +1,136 @@
+.carousel {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+@media (max-width: 768px) {
+  .carousel {
+    height: 280px;
+  }
+}
+
+/* bilderna ligger på rad och snäpper fast en i taget när man scrollar/swipar */
+.track {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  /* döljer scrollbaren, man bläddrar med swipe, pilar eller prickar */
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  flex: 0 0 100%;
+  height: 100%;
+  scroll-snap-align: start;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* reservyta i temats färger, samma slöja som sidans bakgrund */
+.fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image:
+    linear-gradient(var(--color-veil), var(--color-veil)),
+    var(--color-gradient-bg);
+}
+
+.fallbackIcon {
+  font-size: 3rem;
+  color: var(--color-text);
+  opacity: 0.4;
+}
+
+/* pilarna syns när man hovrar över bilden eller tabbar till dem */
+.arrow {
+  composes: surface from "../../styles/surface.module.css";
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  color: var(--color-text);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--transition-hover);
+}
+
+.carousel:hover .arrow,
+.arrow:focus-visible {
+  opacity: 1;
+}
+
+.prev {
+  left: var(--space-sm);
+}
+
+.next {
+  right: var(--space-sm);
+}
+
+/* på touchskärmar swipar man i stället */
+@media (hover: none) {
+  .arrow {
+    display: none;
+  }
+}
+
+.dots {
+  composes: surface from "../../styles/surface.module.css";
+  position: absolute;
+  bottom: var(--space-sm);
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  padding: 0 var(--space-xs);
+  border-radius: var(--radius-pill);
+}
+
+/* knappen är större än pricken, så att den är lättare att träffa */
+.dot {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dot::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-text);
+  opacity: 0.35;
+  transition: opacity var(--transition-hover);
+}
+
+.dotActive::before {
+  opacity: 1;
+}

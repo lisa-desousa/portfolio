@@ -15,28 +15,37 @@ export const en: Translations = {
       title: "Cadesto Fastigheter",
       description:
         "Cadesto is a property company focused on offering modern and sustainable housing. The website was designed and built from scratch based on the company's requirements, using technologies such as Next.js, Tailwind and Sanity.",
-      linkText: "Visit the site",
     },
     2: {
       title: "Rick & Morty App",
       description:
         "A mobile app built with React Native, Expo Router and TypeScript. The app lets users browse characters from the show Rick & Morty, view details, save favorites and search/filter characters.",
-      linkText: "GitHub repo",
     },
     3: {
       title: "DogApp",
       description:
         "DogApp is a full-stack application built with React, Express and MySQL, among others. It was made as a group project with the aim of developing collaboration skills and agile methodology.",
-      linkText: "Visit the site",
     },
     4: {
       title: "Backend with Express",
       description:
         "Database design and backend development with Express and MySQL. The project was based on the 'Cinema' domain and aimed to build a REST API that handles data related to movies, auditoriums and screenings.",
-      linkText: "GitHub repo",
     },
   },
+  projectLinks: {
+    site: "Visit the site",
+    repo: "GitHub repo",
+  },
   projectImageAlt: (title) => `Screenshot of ${title}`,
+  carousel: {
+    label: (title) => `Images from ${title}`,
+    previous: "Previous image",
+    next: "Next image",
+    goTo: (n) => `Show image ${n}`,
+    noImage: "No image available",
+  },
+  showAllProjects: (count) => `Show all projects (${count})`,
+  showFewerProjects: "Show fewer projects",
   contact: {
     email: "Email",
     phone: "Phone",

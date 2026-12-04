@@ -1,5 +1,50 @@
+/* fast antal kolumner per skärmstorlek, så att "visa alla" lägger till rader
+   och korten behåller samma bredd. 3 kolumner = de 3 utvalda projekten fyller en rad. */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
+  /* alla rader lika höga som det högsta kortet, så att korten alltid linjerar */
+  grid-auto-rows: 1fr;
   gap: var(--space-2xl);
+}
+
+/* 3 kolumner först från 1281px, annars blir korten för smala med sidomarginalen */
+@media (max-width: 1280px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* med 2 kolumner (och 1 på mobil) visas bara 2 utvalda projekt innan "visa alla",
+     så att det inte blir ett ensamt kort på andra raden */
+  .collapsed > :nth-child(n + 3) {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* samma stil som kontaktknapparna */
+.showAll {
+  display: block;
+  margin: var(--space-2xl) auto 0;
+  padding: var(--space-sm) var(--space-xl);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-accent);
+  background-color: var(--color-bg-default);
+  backdrop-filter: var(--blur-surface);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-hover),
+    color var(--transition-hover);
+}
+
+.showAll:hover {
+  background-color: var(--color-accent-strong);
+  color: var(--color-text-inverse);
 }
