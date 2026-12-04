@@ -31,6 +31,7 @@
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
+  --radius-xl: 24px;
   --radius-rounded: 150px;
   --radius-pill: 180px;
 
@@ -43,9 +44,11 @@
   --font-body: "Ranade-Thin";
   --font-header: "Archivo";
   --font-size-lg: 1.25rem;
-  --font-size-hero: clamp(var(--font-size-lg), 5vw, 3rem);
+  --font-size-hero-max: 6rem;
   --font-size-base: 16px;
-  --letter-spacing-heading: var(--space-xs);
+  --letter-spacing-hero: 0.05em;
+  --letter-spacing-header: 0.06em;
+  --letter-spacing-body: 0.02em;
 
   /* Transitions & Animations */
   --transition-mid: 200ms ease;

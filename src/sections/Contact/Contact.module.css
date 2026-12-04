@@ -1,16 +1,42 @@
 .section {
-  background-color: var(--color-bg-default);
-  max-width: 350px;
-  border-radius: var(--radius-rounded);
-  padding: 0 var(--space-5xl);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 600px;
   margin-left: auto;
   margin-right: auto;
   margin-bottom: var(--space-3xl);
-  display: flex;
-  flex-direction: column;
+  padding: var(--space-2xl);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-bg-default);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-md);
 }
 
-.section p,
-.section a {
-  margin: var(--space-sm) 0;
+.section h2 {
+  margin-top: 0;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-accent);
+  color: var(--color-text);
+  text-decoration: none;
+  transition:
+    background-color var(--transition-hover),
+    color var(--transition-hover);
+}
+
+.link:hover {
+  background-color: var(--color-accent);
+  color: var(--color-text-inverse);
 }

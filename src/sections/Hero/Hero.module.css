@@ -1,21 +1,32 @@
 .container {
   /* stretch är som 100% men inkluderat margin */
   width: stretch;
-  height: 60vh;
+  min-height: 60vh;
   display: flex;
-  /* margin: 0px 0px; */
   justify-content: center;
-  /* align-items: center; */
   flex-direction: column;
+  /* gör att rubriken kan mäta hero-ytans bredd med cqi-enheter */
+  container-type: inline-size;
 }
 
 .title {
-  /* clamp tar ett preffered value (5vw) och justerar storleken efter viewport. om storleken faller under font-size-lg stannar den där, eller om den hamnar över 3rem stannar den där */
-  font-size: var(--font-size-hero);
+  --hero-margin: var(--space-2xl);
+  --hero-indent: 1.5em;
+
+  /* rubriken fyller den bredd den har: bredden delat med "DEVELOPER" + indrag i em (+5% marginal), max --font-size-hero-max */
+  font-size: clamp(
+    1.75rem,
+    (100cqi - 2 * var(--hero-margin)) / 8.8,
+    var(--font-size-hero-max)
+  );
   text-transform: uppercase;
-  letter-spacing: var(--letter-spacing-heading);
-  line-height: 0.5;
-  margin: 0 var(--space-2xl);
+  letter-spacing: var(--letter-spacing-hero);
+  /* samma vänsterkant som texten i about-rutan */
+  margin: 0 var(--hero-margin);
+  display: flex;
+  flex-direction: column;
+  /* em gör att avstånden växer och krymper med texten */
+  gap: 0.1em;
 
   background-image: var(--color-gradient-accent);
   background-clip: text;
@@ -29,27 +40,26 @@
   animation-range: exit;
 }
 
-.upper {
-  padding-right: var(--space-6xl);
+.upper,
+.lower {
+  font-size: inherit;
+  line-height: 1;
+  margin: 0;
 }
 
 .lower {
-  padding-left: var(--space-6xl);
+  padding-left: var(--hero-indent);
 }
 
+/* mobil: ingen sidomarginal och mindre indrag, så att rubriken kan bli större */
 @media (max-width: 768px) {
   .title {
-    letter-spacing: var(--letter-spacing-heading);
-    text-align: center;
-    margin: 0;
-  }
-  .upper {
-    padding-right: var(--space-4xl);
-  }
-  .lower {
-    padding-left: var(--space-4xl);
+    --hero-margin: 0px;
+    --hero-indent: 0.75em;
+    font-size: clamp(1.75rem, 100cqi / 8, var(--font-size-hero-max));
   }
 }
+
 @keyframes bg-animation {
   0% {
     background-position: right;

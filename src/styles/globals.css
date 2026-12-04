@@ -10,14 +10,17 @@ body {
   padding: 0 var(--space-2xl);
   font-family: var(--font-body);
   color: var(--color-text);
+  letter-spacing: var(--letter-spacing-body);
 }
 
 a {
   color: var(--color-accent);
 }
 
+/* typsnitten finns bara i en vikt, så webbläsarens fejkade fetstil stängs av */
 h1 {
   font-family: var(--font-h1);
+  font-weight: normal;
 }
 
 h2,
@@ -26,6 +29,12 @@ h4,
 h5,
 h6 {
   font-family: var(--font-header);
+  font-weight: normal;
+  letter-spacing: var(--letter-spacing-header);
+  /* tar bort typsnittets extra luft ovanför och under bokstäverna */
+  text-box: trim-both cap alphabetic;
+  /* typsnittets cap-mått är lägre än bokstäverna, så de sticker upp lite – detta kompenserar */
+  padding-top: 0.065em;
   margin-top: var(--space-sm);
 }
 

@@ -1,20 +1,22 @@
 .section {
-  width: clamp(375px, 50%, 600px);
-  max-width: stretch;
-  position: relative;
-  padding: var(--space-md) var(--space-2xl);
-  /* margin: 0 var(--space-xl); */
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 65ch;
+  padding: var(--space-2xl);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-bg-default);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-md);
+  animation: focus var(--duration-focus);
 }
 
-.section::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: 50px var(--radius-pill) var(--radius-pill) 50px;
+.section h2 {
+  margin-top: 0;
+}
 
-  background-color: var(--color-bg-default);
-  animation: focus var(--duration-focus);
+.section p {
+  margin-bottom: 0;
+  line-height: 1.55;
 }
 
 @keyframes focus {
