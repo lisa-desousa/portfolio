@@ -12,13 +12,12 @@
   }
 }
 
-/* bilderna ligger på rad och snäpper fast en i taget när man scrollar/swipar */
 .track {
   display: flex;
   height: 100%;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  /* döljer scrollbaren, man bläddrar med swipe, pilar eller prickar */
+  /* hides the scrollbar, you browse with swipes, arrows or dots */
   scrollbar-width: none;
 }
 
@@ -39,7 +38,7 @@
   object-fit: cover;
 }
 
-/* reservyta i temats färger, samma slöja som sidans bakgrund */
+/* same veil as the page background */
 .fallback {
   width: 100%;
   height: 100%;
@@ -57,7 +56,6 @@
   opacity: 0.4;
 }
 
-/* pilarna syns när man hovrar över bilden eller tabbar till dem */
 .arrow {
   composes: surface from "../../styles/surface.module.css";
   position: absolute;
@@ -90,7 +88,7 @@
   right: var(--space-sm);
 }
 
-/* på touchskärmar swipar man i stället */
+/* on touch screens you swipe instead */
 @media (hover: none) {
   .arrow {
     display: none;
@@ -108,7 +106,7 @@
   border-radius: var(--radius-pill);
 }
 
-/* knappen är större än pricken, så att den är lättare att träffa */
+/* the button is larger than the dot, so it is easier to hit */
 .dot {
   width: 18px;
   height: 18px;

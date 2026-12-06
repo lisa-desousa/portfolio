@@ -1,8 +1,7 @@
-/* knapparna uppe till höger (språk + tema) */
 .controls {
   position: fixed;
   top: var(--space-lg);
-  right: var(--space-lg);
+  right: var(--page-gutter);
   z-index: 10;
   display: flex;
   align-items: center;
@@ -12,7 +11,6 @@
     opacity var(--transition-hover);
 }
 
-/* göms när man scrollar nedåt: flyttas upp ovanför skärmkanten */
 .hidden {
   transform: translateY(calc(-100% - var(--space-lg)));
   opacity: 0;

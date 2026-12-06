@@ -7,9 +7,9 @@ export type ProjectLink = {
 
 export type Project = {
   id: number;
-  // visas alltid; övriga visas först när man klickar på "visa alla"
+  // always shown; the others only after clicking "show all"
   featured?: boolean;
-  // 0, 1 eller flera bilder. Utan bilder visas en reservyta i temats färger.
+  // without images a placeholder in the theme's colors is shown
   images: string[];
   links: ProjectLink[];
 };

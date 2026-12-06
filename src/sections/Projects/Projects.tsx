@@ -10,21 +10,19 @@ export default function Projects() {
   const [showAll, setShowAll] = useState(false);
 
   const featured = projects.filter((p) => p.featured);
-  // knappen behövs bara om det finns projekt som inte är utvalda
   const hasMore = featured.length < projects.length;
   const visible = showAll || !hasMore ? projects : featured;
 
+  // the cards animate one by one, so the section itself doesn't
   return (
-    <Section id="projects" title={t.sections.projects}>
-      {/* collapsed: på mindre skärmar döljs det tredje utvalda projektet med CSS */}
+    <Section id="projects" title={t.sections.projects} animate={false}>
+      {/* collapsed: on smaller screens the third featured project is hidden with CSS */}
       <div
         id="project-grid"
         className={`${styles.grid} ${showAll || !hasMore ? "" : styles.collapsed}`}
       >
-        {visible.map((project, i) => (
-          <div key={project.id} style={{ "--i": i } as React.CSSProperties}>
-            <ProjectCard {...project} />
-          </div>
+        {visible.map((project) => (
+          <ProjectCard key={project.id} {...project} />
         ))}
       </div>
 

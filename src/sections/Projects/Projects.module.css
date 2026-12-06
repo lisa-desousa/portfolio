@@ -1,21 +1,21 @@
-/* fast antal kolumner per skärmstorlek, så att "visa alla" lägger till rader
-   och korten behåller samma bredd. 3 kolumner = de 3 utvalda projekten fyller en rad. */
+/* A fixed number of columns per screen size, so "show all" adds rows and the cards keep
+   the same width. 3 columns = the 3 featured projects fill one row. */
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  /* alla rader lika höga som det högsta kortet, så att korten alltid linjerar */
+  /* every row as tall as the tallest card, so the cards always line up */
   grid-auto-rows: 1fr;
   gap: var(--space-2xl);
 }
 
-/* 3 kolumner först från 1281px, annars blir korten för smala med sidomarginalen */
+/* 3 columns only from 1281px, otherwise the cards get too narrow with the side margin */
 @media (max-width: 1280px) {
   .grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  /* med 2 kolumner (och 1 på mobil) visas bara 2 utvalda projekt innan "visa alla",
-     så att det inte blir ett ensamt kort på andra raden */
+  /* with 2 columns (and 1 on mobile) only 2 featured projects show before "show all",
+     so there is no lone card on the second row */
   .collapsed > :nth-child(n + 3) {
     display: none;
   }
@@ -27,7 +27,7 @@
   }
 }
 
-/* samma stil som kontaktknapparna */
+/* same style as the contact buttons */
 .showAll {
   display: block;
   margin: var(--space-2xl) auto 0;

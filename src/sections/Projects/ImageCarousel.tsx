@@ -5,11 +5,9 @@ import styles from "./ImageCarousel.module.css";
 
 type ImageCarouselProps = {
   images: string[];
-  // projektets titel, används i alt-texter
   title: string;
 };
 
-// reservyta när bild saknas eller inte går att ladda
 function Fallback() {
   const { t } = useLanguage();
   return (
@@ -19,7 +17,6 @@ function Fallback() {
   );
 }
 
-// en bild, eller reservytan om bilden inte går att ladda
 function Slide(props: { src: string; alt: string }) {
   const [failed, setFailed] = useState(false);
   if (failed) return <Fallback />;
@@ -58,7 +55,6 @@ export default function ImageCarousel(props: ImageCarouselProps) {
     );
   }
 
-  // bläddrar till bild nr i (runt: efter sista kommer första)
   function goTo(i: number) {
     const track = trackRef.current;
     if (!track) return;
@@ -66,7 +62,7 @@ export default function ImageCarousel(props: ImageCarouselProps) {
     track.scrollTo({ left: index * track.clientWidth, behavior: "smooth" });
   }
 
-  // vilken bild som syns räknas ut från scrollpositionen, så att det stämmer även vid swipe
+  // the visible image is worked out from the scroll position, so it is right after a swipe too
   function onScroll() {
     const track = trackRef.current;
     if (!track) return;

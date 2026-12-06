@@ -1,17 +1,18 @@
 @import "./fonts.css";
 
-/* Colors – standardtema: Peach & lavender.
-   [data-theme="peach"] behövs så att temaknapparna kan visa peach-färgerna även när ett annat tema är valt. */
-:root,
-[data-theme="peach"] {
+/* Light theme (default). The dark theme further down overrides the colors. */
+:root {
   --color-bg-default: rgba(255, 255, 255, 0.78);
   --color-gradient-bg: linear-gradient(45deg, #fbc2eb, #a6c1ee, #fdcbb8);
+  /* solid page background on mobile/tablet: the gradient fades into it at the top and bottom of the
+     screen. Safari colors its bars with this, so they blend in with the page */
+  --color-page-bg: #f4eef7;
   --color-gradient-accent: linear-gradient(45deg, #da4a7f, #7c6fe3, #e44617);
   --color-veil: rgba(255, 255, 255, 0.5);
   --color-text: #3b2a4a;
   --color-text-inverse: #ffffff;
   --color-text-hover: #24182f;
-  /* accent: dekoration (kanter m.m.). accent-strong: text och bakgrund bakom text, klarar WCAG AA */
+  /* accent: decoration (borders etc.). accent-strong: text and backgrounds behind text, passes WCAG AA */
   --color-accent: #e2729b;
   --color-accent-strong: #d42c6a;
   --color-cta-end: var(--color-text);
@@ -20,7 +21,6 @@
 }
 
 :root {
-  /* Spacing */
   --space-xs: 4px;
   --space-sm: 8px;
   --space-md: 12px;
@@ -30,59 +30,49 @@
   --space-3xl: 50px;
   --space-4xl: 60px;
   --space-section: 100px;
+  /* padding inside boxes (about, contact, project cards) */
+  --space-box: var(--space-2xl);
 
-  /* Radius */
   --radius-sm: 4px;
   --radius-lg: 12px;
   --radius-xl: 24px;
   --radius-rounded: 150px;
   --radius-pill: 180px;
 
-  /* Shadows & effects */
   --shadow-md: 0 8px 30px var(--color-shadow);
   --shadow-md-hover: 0 12px 36px var(--color-shadow-hover);
   --blur-surface: blur(8px);
 
-  /* Typography */
   --font-h1: "NKG-Book";
   --font-body: "Ranade-Thin";
   --font-header: "Archivo";
-  --font-size-hero-max: 6rem;
+  --font-size-hero-max: 10rem;
   --font-size-base: 16px;
   --letter-spacing-hero: 0.05em;
   --letter-spacing-header: 0.06em;
   --letter-spacing-body: 0.02em;
 
-  /* Transitions & Animations */
   --transition-hover: 0.3s ease;
-  --duration-entrance: 0.8s ease-out forwards;
-  --duration-focus: 1s ease-out forwards;
-  --duration-fade: 1s ease-out;
 }
 
-/* mindre avstånd mellan sektioner på mobil */
+@media (max-width: 1024px) {
+  :root {
+    --space-box: 24px;
+  }
+}
+
 @media (max-width: 768px) {
   :root {
     --space-section: 60px;
   }
 }
 
-/* Teman – skriver bara över färgerna, sätts med data-theme på <html>.
-   Måste ligga efter blocket ovan: samma specificitet, så det som kommer sist vinner. */
-[data-theme="sage"] {
-  --color-gradient-bg: linear-gradient(45deg, #d8e2c9, #b7c9a8, #f1e3c8);
-  --color-gradient-accent: linear-gradient(45deg, #66886b, #768659, #a2773b);
-  --color-veil: rgba(255, 255, 255, 0.5);
-  --color-text: #2f3a2f;
-  --color-text-hover: #1a221a;
-  --color-accent: #6b8f71;
-  --color-accent-strong: #5b7960;
-}
-
-[data-theme="plum"] {
+/* Must come after the blocks above: same specificity, so the last one wins. */
+[data-theme="dark"] {
   color-scheme: dark;
   --color-bg-default: rgba(34, 28, 44, 0.72);
   --color-gradient-bg: linear-gradient(45deg, #5b3a6e, #2f3f6b, #6b3f4a);
+  --color-page-bg: #1c1725;
   --color-gradient-accent: linear-gradient(45deg, #fbc2eb, #a6c1ee, #fdcbb8);
   --color-veil: rgba(21, 18, 28, 0.5);
   --color-text: #f3e9f1;

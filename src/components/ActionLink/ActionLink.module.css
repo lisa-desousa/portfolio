@@ -1,0 +1,49 @@
+.link {
+  --link-gap: var(--space-sm);
+  --chevron-gap: var(--space-lg);
+  width: fit-content;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-rounded);
+  display: flex;
+  align-items: center;
+  gap: var(--link-gap);
+  text-decoration: none;
+  background-image: linear-gradient(
+    90deg,
+    var(--color-accent-strong),
+    var(--color-cta-end)
+  );
+  background-size: 300%;
+  background-position: right;
+  color: var(--color-text-inverse);
+  transition: background-position var(--transition-hover);
+}
+
+.link:hover {
+  background-position: left;
+}
+
+/* The width is animated with max-width (width: auto can't be animated). The negative margin removes
+   the gap while the arrow is hidden, so the button has equal space on both sides. */
+.chevron {
+  flex-shrink: 0;
+  /* the chevron icon's own width (320/512 of its height), otherwise there is empty space around it */
+  width: 0.625em;
+  max-width: 0;
+  margin-left: calc(-1 * var(--link-gap));
+  opacity: 0;
+  transform: translateX(-10px);
+  transition:
+    max-width var(--transition-hover),
+    margin-left var(--transition-hover),
+    opacity var(--transition-hover),
+    transform var(--transition-hover);
+}
+
+.link:hover .chevron {
+  max-width: 0.625em;
+  /* the gap is already there, the margin adds the rest up to --chevron-gap */
+  margin-left: calc(var(--chevron-gap) - var(--link-gap));
+  opacity: 1;
+  transform: translateX(0);
+}

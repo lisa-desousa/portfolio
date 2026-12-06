@@ -1,15 +1,14 @@
 import { useEffect, useState } from "react";
 import type { Language } from "../types/TranslationsType";
+import { loadSetting, saveSetting } from "../utils/storage.ts";
 import { LanguageContext, translations } from "./LanguageContext.ts";
 
 function isLanguage(value: string | null): value is Language {
   return value === "sv" || value === "en";
 }
 
-// 1. sparat val, 2. det första av svenska/engelska som finns bland webbläsarens
-// föredragna språk, 3. annars svenska
 function getInitialLanguage(): Language {
-  const saved = localStorage.getItem("lang");
+  const saved = loadSetting("lang");
   if (isLanguage(saved)) return saved;
 
   for (const browserLang of navigator.languages) {
@@ -22,15 +21,15 @@ function getInitialLanguage(): Language {
 export default function LanguageProvider(props: { children: React.ReactNode }) {
   const [lang, setLangState] = useState(getInitialLanguage);
 
-  // <html lang> hjälper skärmläsare att uttala texten rätt
+  // <html lang> helps screen readers pronounce the text correctly
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
 
-  // sparas bara när besökaren själv väljer, precis som temat
+  // only saved when the visitor chooses, so the browser's languages decide otherwise
   function setLang(newLang: Language) {
     setLangState(newLang);
-    localStorage.setItem("lang", newLang);
+    saveSetting("lang", newLang);
   }
 
   return (

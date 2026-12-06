@@ -10,13 +10,36 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Shared by body and the buttons in the top right (Controls). On large screens the content never
+   gets wider than 1400px; the margin grows instead so the content stays centered.
+   % is relative to the width where the variable is used, which is the screen width for both body
+   and fixed elements. */
+:root {
+  --page-gutter: max(
+    clamp(var(--space-4xl), 8vw, 160px),
+    calc((100% - 1400px) / 2)
+  );
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --page-gutter: var(--space-lg);
+  }
+}
+
+/* Mobile and tablet: a solid page background, visible at the screen edges where the gradient fades
+   out (Background.module.css) and in Safari's bars, so they blend in with the page */
+@media (max-width: 1024px), (pointer: coarse) {
+  html {
+    background-color: var(--color-page-bg);
+  }
+}
+
 body {
   margin: 0;
-  /* sidomarginal + luft under sista sektionen.
-     Marginalen växer med skärmen på desktop: minst 60px, 8% av bredden, max 160px */
-  padding: 0 clamp(var(--space-4xl), 8vw, 160px) var(--space-3xl);
+  padding: 0 var(--page-gutter) var(--space-3xl);
   font-family: var(--font-body);
-  /* typsnitten finns bara i en vikt, så webbläsarens fejkade fetstil/kursiv stängs av */
+  /* the fonts only come in one weight, so the browser's faked bold/italic is turned off */
   font-synthesis: none;
   color: var(--color-text);
   letter-spacing: var(--letter-spacing-body);
@@ -40,9 +63,9 @@ h6 {
   margin-top: 0;
 }
 
-/* tar bort typsnittets extra luft ovanför och under bokstäverna.
-   Typsnittets cap-mått är lägre än bokstäverna, så de sticker upp lite – padding kompenserar.
-   Bara där text-box stöds, annars blir paddingen bara extra luft. */
+/* Removes the font's extra space above and below the letters. The font's cap height is lower than
+   the letters, so they stick up a little; the padding compensates. Only where text-box is
+   supported, otherwise the padding would just be extra space. */
 @supports (text-box: trim-both cap alphabetic) {
   h2,
   h3,
@@ -54,14 +77,3 @@ h6 {
   }
 }
 
-@media (max-width: 1024px) {
-  body {
-    padding-inline: var(--space-xl);
-  }
-}
-
-@media (max-width: 768px) {
-  body {
-    padding-inline: var(--space-sm);
-  }
-}

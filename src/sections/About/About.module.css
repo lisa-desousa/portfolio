@@ -2,9 +2,8 @@
   composes: surface from "../../styles/surface.module.css";
   width: 100%;
   max-width: 65ch;
-  padding: var(--space-2xl);
+  padding: var(--space-box);
   border-radius: var(--radius-xl);
-  animation: focus var(--duration-focus);
 }
 
 .section p {
@@ -12,13 +11,12 @@
   line-height: 1.55;
 }
 
-@keyframes focus {
-  from {
-    opacity: 0;
-    transform: translateX(-40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--color-accent);
 }

@@ -2,8 +2,7 @@ import type { Project } from "../types/ProjectType";
 
 const img = (file: string) => `${import.meta.env.BASE_URL}${file}`;
 
-// titel, beskrivning och länktexter finns i data/locales (projekten har nyckel = id),
-// eftersom de översätts
+// title, description and link texts are in data/locales (keyed by id), since they are translated
 export const projects: Project[] = [
   {
     id: 1,

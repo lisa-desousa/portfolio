@@ -1,23 +1,30 @@
 .container {
-  /* stretch är som 100% men inkluderat margin */
+  /* stretch is like 100% but includes the margin */
   width: stretch;
   min-height: 60vh;
   display: flex;
   justify-content: center;
   flex-direction: column;
-  /* gör att rubriken kan mäta hero-ytans bredd med cqi-enheter */
+  /* lets the title measure the hero's width with cqi units */
   container-type: inline-size;
+}
+
+/* No section margin after the hero: the space around the title comes only from the centering above,
+   so there is as much above as below. The id selector is needed to win over
+   ".section + .section" in Section.module.css */
+:global(#hero) + :global(section) {
+  margin-top: 0;
 }
 
 .title {
   --hero-indent: 1.5em;
-  /* bredden på den längsta raden ("DEVELOPER" + indrag) i em, uppmätt i webbläsaren:
-     "DEVELOPER" = 6.894em minus avståndet efter sista bokstaven (0.05em) = 6.844em,
-     + indrag 1.5em = 8.344em, + liten marginal så att den aldrig orsakar sidscroll.
-     Ändras texten, typsnittet, letter-spacing eller indraget måste detta tal räknas om. */
+  /* Width of the longest line ("DEVELOPER" + indent) in em, measured in the browser:
+     "DEVELOPER" = 6.894em minus the spacing after the last letter (0.05em) = 6.844em,
+     + indent 1.5em = 8.344em, + a small margin so it never causes horizontal scrolling.
+     If the text, font, letter-spacing or indent changes, this number must be recalculated. */
   --hero-width-em: 8.36;
 
-  /* rubriken fyller hela bredden, max --font-size-hero-max */
+  /* the title fills the full width */
   font-size: clamp(
     1.75rem,
     100cqi / var(--hero-width-em),
@@ -26,14 +33,13 @@
   line-height: 1;
   text-transform: uppercase;
   letter-spacing: var(--letter-spacing-hero);
-  /* ingen sidomarginal: vänsterkanten linjerar med kanten på about-rutan */
+  /* no side margin: the left edge lines up with the edge of the about box */
   margin: 0;
-  /* Safari klipper gradient-texten vid elementets kant och bokstäverna sticker upp
-     ovanför line-height 1, så padding ger gradienten plats */
+  /* Safari clips the gradient text at the element's edge and the letters stick out
+     above line-height 1, so the padding gives the gradient room */
   padding-block: 0.1em;
   display: flex;
   flex-direction: column;
-  /* em gör att avstånden växer och krymper med texten */
   gap: 0.1em;
 
   background-image: var(--color-gradient-accent);
@@ -41,35 +47,33 @@
   background-position: right;
   background-size: 200%;
   color: transparent;
-  animation:
-    bg-animation 20s infinite alternate,
-    fadeOut var(--duration-fade);
-  /* gradienten rör sig över tid (auto), utfadningen styrs av scroll (view) */
-  animation-timeline: auto, view();
-  animation-range: normal, exit;
+  /* the fade on scroll is handled by Section (scroll.module.css) */
+  animation: hero-shimmer 20s infinite alternate;
 }
 
 .lower {
   padding-left: var(--hero-indent);
 }
 
-/* mobil: mindre indrag så att rubriken kan bli större, och lägre höjd så att
-   det inte blir så mycket tom yta runt den */
+/* mobile: smaller indent so the title can be larger, and less height so there
+   isn't as much empty space around it */
 @media (max-width: 768px) {
   .container {
     min-height: 40svh;
-    /* luft ovanför rubriken så att den inte hamnar under knapparna uppe till höger (ca 64px ner) */
-    padding-top: calc(var(--space-4xl) + var(--space-md));
+    /* space above the title so it doesn't end up under the buttons in the top right (about 64px
+       down), and as much below so the title stays centered */
+    padding-block: calc(var(--space-4xl) + var(--space-md));
   }
 
   .title {
     --hero-indent: 0.75em;
-    /* 6.844em + indrag 0.75em = 7.594em, + liten marginal */
+    /* 6.844em + indent 0.75em = 7.594em, + a small margin */
     --hero-width-em: 7.61;
   }
 }
 
-@keyframes bg-animation {
+/* separate from Background's bg-animation, which moves the other way */
+@keyframes hero-shimmer {
   0% {
     background-position: right;
   }
@@ -78,8 +82,3 @@
   }
 }
 
-@keyframes fadeOut {
-  to {
-    opacity: 0;
-  }
-}

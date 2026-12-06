@@ -2,13 +2,17 @@ import type { Translations } from "../../types/TranslationsType";
 
 export const en: Translations = {
   switchLanguage: "Switch language to Swedish",
+  theme: {
+    toDark: "Switch to dark theme",
+    toLight: "Switch to light theme",
+  },
   sections: {
     projects: "Projects",
     contact: "Contact",
   },
   about: {
     description:
-      "Web development student focused on modern front-end development and the JavaScript ecosystem. I have experience independently taking projects from idea to launch - from design in Figma to system architecture, development in React/Next.js and deployment with SEO optimization. On top of that, I have an interdisciplinary academic background that gives me a particularly strong understanding of UX, interaction design and user behavior.",
+      "Frontend developer focused on the JavaScript ecosystem. Experienced in independently taking projects from idea to launch; from design in Figma and system architecture to development in React/Next.js, deployment and SEO optimization. Also experienced in modern e-commerce development with headless commerce, CMS solutions and integrations with external systems. My interdisciplinary academic background also gives me a particularly good understanding of UX, interaction design and user behavior.",
   },
   projects: {
     1: {
@@ -46,6 +50,10 @@ export const en: Translations = {
   },
   showAllProjects: (count) => `Show all projects (${count})`,
   showFewerProjects: "Show fewer projects",
+  cv: {
+    view: "View CV",
+    download: "Download CV",
+  },
   contact: {
     email: "Email",
     phone: "Phone",

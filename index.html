@@ -5,10 +5,46 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>portfolio</title>
-    <!-- sätter sparat tema direkt så att sidan inte blinkar till i fel tema -->
+    <!-- runs before the page is drawn, so it doesn't flash in the wrong theme or show before the intro -->
     <script>
-      const theme = localStorage.getItem("theme");
-      if (theme) document.documentElement.dataset.theme = theme;
+      (() => {
+        const root = document.documentElement;
+
+        // storage throws when the browser blocks site data
+        function read(storage, key) {
+          try {
+            return window[storage].getItem(key);
+          } catch {
+            return undefined;
+          }
+        }
+
+        // ThemeToggle.tsx reads the initial theme from here
+        const saved = read("localStorage", "theme");
+        const theme =
+          saved === "light" || saved === "dark"
+            ? saved
+            : matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        root.dataset.theme = theme;
+
+        // Intro: once per session (skipped if that can't be remembered), not with reduced motion
+        // or a link to a section (#...). data-intro hides the page until Intro.tsx takes over
+        // (see components/Intro/Intro.css)
+        const runIntro =
+          read("sessionStorage", "introSeen") === null &&
+          !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+          !location.hash;
+        if (runIntro) {
+          root.dataset.intro = "waiting";
+          // Safety net: show the page anyway if the intro never starts. Only while it is still
+          // waiting, so an intro that is already running isn't cut off (Intro.tsx has its own)
+          setTimeout(() => {
+            if (root.dataset.intro === "waiting") delete root.dataset.intro;
+          }, 6000);
+        }
+      })();
     </script>
   </head>
   <body>

@@ -2,13 +2,17 @@ import type { Translations } from "../../types/TranslationsType";
 
 export const sv: Translations = {
   switchLanguage: "Byt språk till engelska",
+  theme: {
+    toDark: "Byt till mörkt tema",
+    toLight: "Byt till ljust tema",
+  },
   sections: {
     projects: "Projekt",
     contact: "Kontakt",
   },
   about: {
     description:
-      "Webbutvecklarstudent med fokus på modern frontendutveckling och JavaScript-ekosystemet. Jag har erfarenhet av att självständigt driva projekt från idé till lansering - från design i Figma till systemstruktur, utveckling i React/Next.js och deployment med SEO-optimering. Utöver detta har jag en tvärvetenskaplig akademisk bakgrund som ger mig särskilt stark förståelse för UX, interaktionsdesign och användarbeteenden.",
+      "Frontendutvecklare med fokus på JavaScript-ekosystemet. Erfarenhet av att självständigt driva projekt från idé till lansering; från design i Figma och systemarkitektur till utveckling i React/Next.js, deployment och SEO-optimering. Har även erfarenhet av modern e-handelsutveckling med headless commerce, CMS-lösningar och integrationer mot externa system. Min tvärvetenskapliga akademiska bakgrund ger mig dessutom en särskilt god förståelse för UX, interaktionsdesign och användarbeteenden.",
   },
   projects: {
     1: {
@@ -46,6 +50,10 @@ export const sv: Translations = {
   },
   showAllProjects: (count) => `Visa alla projekt (${count})`,
   showFewerProjects: "Visa färre projekt",
+  cv: {
+    view: "Visa CV",
+    download: "Ladda ner CV",
+  },
   contact: {
     email: "E-post",
     phone: "Mobil",
