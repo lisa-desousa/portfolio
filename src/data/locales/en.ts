@@ -35,6 +35,16 @@ export const en: Translations = {
       description:
         "Database design and backend development with Express and MySQL. The project was based on the 'Cinema' domain and aimed to build a REST API that handles data related to movies, auditoriums and screenings.",
     },
+    5: {
+      title: "Product Image Modal",
+      description:
+        "A desktop modal for an e-commerce site that shows product images in a larger size. Clicking an image zooms in, and the zoomed area follows the mouse so users can look at product details up close. Built with React, TypeScript and CSS during an internship.",
+    },
+    6: {
+      title: "Compare Products",
+      description:
+        "A feature for an e-commerce site that lets users select up to four products and compare them side by side. Selected products are collected in a sticky bar, and the comparison modal shows price, stock status and specifications, with a toggle to show only differences. Built during an internship with React, TypeScript, CSS and Framer Motion.",
+    },
   },
   projectLinks: {
     site: "Visit the site",

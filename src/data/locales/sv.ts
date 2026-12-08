@@ -35,6 +35,16 @@ export const sv: Translations = {
       description:
         "Databasdesign och backend-utveckling med Express och MySQL. Projektet utgick från kunskapsdomänen 'Biograf' och syftade till att skapa ett REST-API som hanterar data relaterat till filmer, salonger och visningar.",
     },
+    5: {
+      title: "Produktbildsmodal",
+      description:
+        "En modal för desktop på en e-handelssajt som visar produktbilder i större format. Klickar man på bilden zoomas den in, och det inzoomade området följer muspekaren så att användaren kan se produktens detaljer på nära håll. Byggd med React, TypeScript och CSS under en praktik.",
+    },
+    6: {
+      title: "Jämför produkter",
+      description:
+        "En funktion på en e-handelssajt som låter användaren välja upp till fyra produkter och jämföra dem sida vid sida. Valda produkter samlas i en sticky bar, och jämförelsemodalen visar pris, lagerstatus och specifikationer, med en toggle för att visa endast skillnader. Byggd under en praktik med React, TypeScript, CSS och Framer Motion.",
+    },
   },
   projectLinks: {
     site: "Besök sidan",

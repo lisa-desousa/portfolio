@@ -7,6 +7,16 @@ import About from "./sections/About/About.tsx";
 import Projects from "./sections/Projects/Projects.tsx";
 import Contact from "./sections/Contact/Contact.tsx";
 
+// TODO:
+// when clicking show more/less in project section the new row should animate out/in like a drawer
+// remove hover effects on mobile clicks
+// update text, images and projects
+// download button on mobile doesnt download, only opens pdf
+// is margin above hero text really the same size as below it (on mobile?). seems smaller
+// remove gh-pages branch local and remote (safe?)
+// footer needed?
+// make sure readme is updated
+
 function App() {
   return (
     <LanguageProvider>
