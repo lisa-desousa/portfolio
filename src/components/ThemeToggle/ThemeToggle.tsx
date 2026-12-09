@@ -3,7 +3,7 @@ import { FaMoon, FaSun } from "react-icons/fa";
 import { useLanguage } from "../../i18n/LanguageContext.ts";
 import { isTheme, type Theme } from "../../types/ThemeType";
 import { loadSetting, saveSetting } from "../../utils/storage.ts";
-import RoundToggle from "../RoundToggle/RoundToggle.tsx";
+import styles from "./ThemeToggle.module.css";
 
 const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
@@ -15,6 +15,8 @@ export default function ThemeToggle() {
     if (isTheme(initial)) return initial;
     return darkQuery.matches ? "dark" : "light";
   });
+  // the icon only turns after a click, not when the page loads
+  const [clicked, setClicked] = useState(false);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -36,19 +38,27 @@ export default function ThemeToggle() {
   }, []);
 
   const next: Theme = theme === "light" ? "dark" : "light";
+  const label = next === "dark" ? t.theme.toDark : t.theme.toLight;
+
   // only saved when the visitor chooses, so the page otherwise keeps following the device
   function toggle() {
+    setClicked(true);
     setTheme(next);
     saveSetting("theme", next);
   }
 
+  // the icon shows the theme you switch TO
   return (
-    <RoundToggle
-      label={next === "dark" ? t.theme.toDark : t.theme.toLight}
+    <button
+      type="button"
+      className={styles.toggle}
+      aria-label={label}
+      title={label}
       onClick={toggle}
-      contentKey={next}
     >
-      {next === "dark" ? <FaMoon /> : <FaSun />}
-    </RoundToggle>
+      <span key={next} className={clicked ? styles.spin : undefined} aria-hidden="true">
+        {next === "dark" ? <FaMoon /> : <FaSun />}
+      </span>
+    </button>
   );
 }

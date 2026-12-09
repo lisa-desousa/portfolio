@@ -1,7 +1,23 @@
-.section + .section {
-  margin-top: var(--space-section);
+.section {
+  padding: var(--space-section) 0 72px;
 }
 
-.animated {
-  composes: focus from "../../styles/scroll.module.css";
+/* the column fills the section, so a section can push its last part to the bottom */
+.inner {
+  height: 100%;
+}
+
+.label {
+  color: var(--color-muted);
+  margin: 0 0 20px;
+}
+
+.tilde {
+  color: var(--color-accent);
+}
+
+.title {
+  font-size: var(--font-size-h2);
+  line-height: 1.1;
+  margin-bottom: var(--space-3xl);
 }

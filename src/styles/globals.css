@@ -7,73 +7,117 @@
 }
 
 html {
-  scroll-behavior: smooth;
-}
-
-/* Shared by body and the buttons in the top right (Controls). On large screens the content never
-   gets wider than 1400px; the margin grows instead so the content stays centered.
-   % is relative to the width where the variable is used, which is the screen width for both body
-   and fixed elements. */
-:root {
-  --page-gutter: max(
-    clamp(var(--space-4xl), 8vw, 160px),
-    calc((100% - 1400px) / 2)
-  );
-}
-
-@media (max-width: 1024px) {
-  :root {
-    --page-gutter: var(--space-lg);
-  }
-}
-
-/* Mobile and tablet: a solid page background, visible at the screen edges where the gradient fades
-   out (Background.module.css) and in Safari's bars, so they blend in with the page */
-@media (max-width: 1024px), (pointer: coarse) {
-  html {
-    background-color: var(--color-page-bg);
-  }
+  background-color: var(--color-bg);
 }
 
 body {
   margin: 0;
-  padding: 0 var(--page-gutter) var(--space-3xl);
-  font-family: var(--font-body);
-  /* the fonts only come in one weight, so the browser's faked bold/italic is turned off */
-  font-synthesis: none;
+  background-color: var(--color-bg);
   color: var(--color-text);
-  letter-spacing: var(--letter-spacing-body);
+  font: 400 var(--font-size-body) / 1.65 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+img {
+  display: block;
+  max-width: 100%;
 }
 
 a {
-  color: var(--color-accent-strong);
+  color: inherit;
 }
 
-h1 {
-  font-family: var(--font-h1);
-}
-
+h1,
 h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-header);
-  letter-spacing: var(--letter-spacing-header);
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: var(--letter-spacing-display);
   margin-top: 0;
 }
 
-/* Removes the font's extra space above and below the letters. The font's cap height is lower than
-   the letters, so they stick up a little; the padding compensates. Only where text-box is
-   supported, otherwise the padding would just be extra space. */
-@supports (text-box: trim-both cap alphabetic) {
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    text-box: trim-both cap alphabetic;
-    padding-top: 0.065em;
-  }
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
 }
 
+/* the page's content column, shared by the header and every section */
+.wrap {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--page-gutter);
+}
+
+/* small monospace text: labels, tags, contact rows */
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+}
+
+/* text link: the underline draws in on hover */
+.link {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.3s var(--ease);
+}
+
+.link:hover {
+  background-size: 100% 1px;
+}
+
+/* buttons: one primary (filled accent) and one secondary (outlined) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius-sm);
+  font: 500 14px / 1 var(--font-mono);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform 0.2s,
+    border-color 0.2s,
+    filter 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--color-fill);
+  color: var(--color-on-fill);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+.btn-secondary {
+  border: 1px solid var(--color-line);
+  color: var(--color-text);
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

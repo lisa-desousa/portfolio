@@ -1,86 +1,80 @@
-@import "./fonts.css";
-
-/* Light theme (default). The dark theme further down overrides the colors. */
+/* Light theme (default). The dark theme further down overrides the colors.
+   The fonts are imported in main.tsx (Fontsource, served with the site). */
 :root {
-  --color-bg-default: rgba(255, 255, 255, 0.78);
-  --color-gradient-bg: linear-gradient(45deg, #fbc2eb, #a6c1ee, #fdcbb8);
-  /* solid page background on mobile/tablet: the gradient fades into it at the top and bottom of the
-     screen. Safari colors its bars with this, so they blend in with the page */
-  --color-page-bg: #f4eef7;
-  --color-gradient-accent: linear-gradient(45deg, #da4a7f, #7c6fe3, #e44617);
-  --color-veil: rgba(255, 255, 255, 0.5);
-  --color-text: #3b2a4a;
-  --color-text-inverse: #ffffff;
-  --color-text-hover: #24182f;
-  /* accent: decoration (borders etc.). accent-strong: text and backgrounds behind text, passes WCAG AA */
-  --color-accent: #e2729b;
-  --color-accent-strong: #d42c6a;
-  --color-cta-end: var(--color-text);
-  --color-shadow: rgba(0, 0, 0, 0.08);
-  --color-shadow-hover: rgba(0, 0, 0, 0.14);
+  --color-bg: #f4f3ef;
+  --color-surface: #ffffff;
+  --color-surface-2: #e9e8e3;
+  --color-text: #161614;
+  /* labels, tags, secondary text: passes WCAG AA on --color-bg */
+  --color-muted: #5f5e58;
+  --color-line: rgba(22, 22, 20, 0.12);
+  /* accent: text and marks on the page. fill: the primary button, on-fill: its text */
+  --color-accent: #2451d6;
+  --color-fill: #2451d6;
+  --color-on-fill: #ffffff;
 }
 
 :root {
+  --font-display: "Geist Variable", system-ui, sans-serif;
+  --font-body: "Geist Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --font-size-body: 17px;
+  --font-size-lead: 19px;
+  --font-size-small: 13px;
+  --font-size-h1: clamp(44px, 5.6vw, 92px);
+  --font-size-h2: clamp(30px, 3.2vw, 48px);
+  --font-size-h3: clamp(22px, 2.2vw, 32px);
+  --font-size-big: clamp(40px, 6vw, 96px);
+  --letter-spacing-display: -0.005em;
+
   --space-xs: 4px;
   --space-sm: 8px;
   --space-md: 12px;
   --space-lg: 16px;
-  --space-xl: 20px;
+  --space-xl: 24px;
   --space-2xl: 32px;
-  --space-3xl: 50px;
-  --space-4xl: 60px;
-  --space-section: 100px;
-  /* padding inside boxes (about, contact, project cards) */
-  --space-box: var(--space-2xl);
+  --space-3xl: 48px;
+  --space-4xl: 64px;
+  --space-5xl: 96px;
+  --space-section: 120px;
 
-  --radius-sm: 4px;
-  --radius-lg: 12px;
-  --radius-xl: 24px;
-  --radius-rounded: 150px;
-  --radius-pill: 180px;
+  /* side margin of the content; on very wide screens the content stops at --page-max */
+  --page-gutter: 80px;
+  --page-max: 1440px;
+  --nav-height: 72px;
 
-  --shadow-md: 0 8px 30px var(--color-shadow);
-  --shadow-md-hover: 0 12px 36px var(--color-shadow-hover);
-  --blur-surface: blur(8px);
+  --radius-sm: 8px;
+  --radius-md: 10px;
 
-  --font-h1: "NKG-Book";
-  --font-body: "Ranade-Thin";
-  --font-header: "Archivo";
-  --font-size-hero-max: 10rem;
-  --font-size-base: 16px;
-  --letter-spacing-hero: 0.05em;
-  --letter-spacing-header: 0.06em;
-  --letter-spacing-body: 0.02em;
-
-  --transition-hover: 0.3s ease;
+  --ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --transition-hover: 0.25s var(--ease);
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1023px) {
   :root {
-    --space-box: 24px;
+    --page-gutter: 48px;
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 639px) {
   :root {
-    --space-section: 60px;
+    --page-gutter: 24px;
+    --nav-height: 60px;
+    --space-section: 96px;
   }
 }
 
 /* Must come after the blocks above: same specificity, so the last one wins. */
 [data-theme="dark"] {
   color-scheme: dark;
-  --color-bg-default: rgba(34, 28, 44, 0.72);
-  --color-gradient-bg: linear-gradient(45deg, #5b3a6e, #2f3f6b, #6b3f4a);
-  --color-page-bg: #1c1725;
-  --color-gradient-accent: linear-gradient(45deg, #fbc2eb, #a6c1ee, #fdcbb8);
-  --color-veil: rgba(21, 18, 28, 0.5);
-  --color-text: #f3e9f1;
-  --color-text-inverse: #15121c;
-  --color-text-hover: #ffffff;
-  --color-accent: #f2a3c0;
-  --color-accent-strong: #f2a3c0;
-  --color-cta-end: #a6c1ee;
-  --color-shadow: rgba(0, 0, 0, 0.35);
-  --color-shadow-hover: rgba(0, 0, 0, 0.5);
+  --color-bg: #121211;
+  --color-surface: #1b1b19;
+  --color-surface-2: #242421;
+  --color-text: #ecebe5;
+  --color-muted: #9a988f;
+  --color-line: rgba(236, 235, 229, 0.12);
+  --color-accent: #8fb0ff;
+  --color-fill: #7aa2ff;
+  --color-on-fill: #0a1230;
 }

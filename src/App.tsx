@@ -1,5 +1,4 @@
-import Background from "./components/Background/Background.tsx";
-import Controls from "./components/Controls/Controls.tsx";
+import Header from "./components/Header/Header.tsx";
 import Intro from "./components/Intro/Intro.tsx";
 import LanguageProvider from "./i18n/LanguageProvider.tsx";
 import Hero from "./sections/Hero/Hero.tsx";
@@ -8,29 +7,28 @@ import Projects from "./sections/Projects/Projects.tsx";
 import Contact from "./sections/Contact/Contact.tsx";
 
 // TODO:
-// when clicking show more/less in project section the new row should animate out/in like a drawer
-// remove hover effects on mobile clicks
-// update text, images and projects
-// download button on mobile doesnt download, only opens pdf
-// is margin above hero text really the same size as below it (on mobile?). seems smaller
+// go through all hover and click effects -> mobile vs desktop. (changing color/underline/both/other? different types need a clear hierarchy.)
+// project images on ipad-screensize: stack instead of next to each other? when more than 1 image they are very small
+// download button on mobile doesn't download, only opens pdf
+// frontend developer is the term to be used in both english and swedish
+// section padding on < 1024px is too large (also there is a strange gap under the footer)
+// animating the project card opening and closing like a drawer/accordion.
+// animating the plus sign differently: vertical line should shrink in height mirroring the drawer going in and out.
+// scrolling with nav bar links/back to top button needs to be smooth, not instant
 // remove gh-pages branch local and remote (safe?)
-// footer needed?
-// make sure readme is updated
 
 function App() {
   return (
     <LanguageProvider>
-      <Background />
       <Intro />
-      {/* outside #page: the transform on #page during the intro would otherwise move
-          the fixed buttons, making them jump when the animation ends */}
-      <Controls />
-      <div id="page">
+      <Header />
+      {/* id is used by the skip link and the intro; tabIndex lets the skip link move focus here */}
+      <main id="page" tabIndex={-1}>
         <Hero />
         <About />
         <Projects />
         <Contact />
-      </div>
+      </main>
     </LanguageProvider>
   );
 }

@@ -1,34 +1,69 @@
+/* the last section fills the screen, with the footer at the bottom */
 .section {
-  composes: surface from "../../styles/surface.module.css";
-  width: 100%;
-  max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
-  padding: var(--space-box);
-  border-radius: var(--radius-xl);
-}
-
-.links {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-md);
+  flex-direction: column;
+  min-height: 100svh;
+  padding-bottom: var(--space-2xl);
 }
 
-.link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-sm);
-  padding: var(--space-sm) var(--space-lg);
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--color-accent);
-  color: var(--color-text);
+.section > * {
+  width: 100%;
+  flex: 1;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.big {
+  margin: 0 0 var(--space-3xl);
+  font-family: var(--font-display);
+  font-size: var(--font-size-big);
+  line-height: 1.04;
+  letter-spacing: var(--letter-spacing-display);
+}
+
+.big a {
   text-decoration: none;
-  transition:
-    background-color var(--transition-hover),
-    color var(--transition-hover);
+  transition: color 0.25s;
 }
 
-.link:hover {
-  background-color: var(--color-accent-strong);
-  color: var(--color-text-inverse);
+.big a:hover {
+  color: var(--color-accent);
+}
+
+.rows {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  /* keeps space above the footer when the content fills the screen */
+  margin-bottom: var(--space-4xl);
+}
+
+.rowLabel {
+  display: inline-block;
+  width: 100px;
+  color: var(--color-muted);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  margin-top: auto;
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--color-line);
+}
+
+@media (max-width: 639px) {
+  .rowLabel {
+    display: block;
+    width: auto;
+  }
 }

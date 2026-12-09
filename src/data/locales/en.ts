@@ -1,19 +1,43 @@
 import type { Translations } from "../../types/TranslationsType";
 
 export const en: Translations = {
+  skipLink: "Skip to content",
+  language: "Language",
   switchLanguage: "Switch language to Swedish",
   theme: {
     toDark: "Switch to dark theme",
     toLight: "Switch to light theme",
   },
   sections: {
-    projects: "Projects",
-    contact: "Contact",
+    about: "about",
+    projects: "projects",
+    contact: "contact",
+  },
+  hero: {
+    role: "frontend developer",
+    leadStrong: "React and Next.js, from Figma to launch.",
+    leadRest: "Websites and e-commerce with headless commerce, CMS and SEO.",
+    seeProjects: "see my projects",
+    imageAlt: "Screenshot of the compare products feature",
   },
   about: {
-    description:
-      "Frontend developer focused on the JavaScript ecosystem. Experienced in independently taking projects from idea to launch; from design in Figma and system architecture to development in React/Next.js, deployment and SEO optimization. Also experienced in modern e-commerce development with headless commerce, CMS solutions and integrations with external systems. My interdisciplinary academic background also gives me a particularly good understanding of UX, interaction design and user behavior.",
+    heading: "I like owning a project from the first sketch to the search ranking.",
+    intro:
+      "Frontend developer focused on the JavaScript ecosystem. Experienced in independently taking projects from idea to launch; from design in Figma and system architecture to development in React/Next.js, deployment and SEO optimization.",
+    ecommerce:
+      "Also experienced in modern e-commerce development with headless commerce, CMS solutions and integrations with external systems.",
+    ux: "My interdisciplinary academic background also gives me a particularly good understanding of UX, interaction design and user behavior.",
   },
+  stack: {
+    frontend: "frontend",
+    language: "language",
+    styling: "styling",
+    content: "content",
+    backend: "backend",
+    mobile: "mobile",
+    design: "design",
+  },
+  projectsHeading: "Selected projects",
   projects: {
     1: {
       title: "Cadesto Fastigheter",
@@ -46,26 +70,27 @@ export const en: Translations = {
         "A feature for an e-commerce site that lets users select up to four products and compare them side by side. Selected products are collected in a sticky bar, and the comparison modal shows price, stock status and specifications, with a toggle to show only differences. Built during an internship with React, TypeScript, CSS and Framer Motion.",
     },
   },
+  projectKinds: {
+    internship: "internship",
+    client: "client",
+    group: "group project",
+    mobile: "mobile",
+    backend: "backend",
+  },
   projectLinks: {
-    site: "Visit the site",
-    repo: "GitHub repo",
+    site: "visit the site",
+    repo: "github repo",
   },
   projectImageAlt: (title) => `Screenshot of ${title}`,
-  carousel: {
-    label: (title) => `Images from ${title}`,
-    previous: "Previous image",
-    next: "Next image",
-    goTo: (n) => `Show image ${n}`,
-    noImage: "No image available",
-  },
-  showAllProjects: (count) => `Show all projects (${count})`,
-  showFewerProjects: "Show fewer projects",
   cv: {
-    view: "View CV",
-    download: "Download CV",
+    view: "view cv",
+    download: "download cv",
   },
   contact: {
-    email: "Email",
-    phone: "Phone",
+    question: "Need a frontend developer?",
+    cta: "Send me an email.",
+    email: "email",
+    phone: "phone",
   },
+  backToTop: "back to top",
 };

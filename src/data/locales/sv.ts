@@ -1,19 +1,44 @@
 import type { Translations } from "../../types/TranslationsType";
 
 export const sv: Translations = {
+  skipLink: "Hoppa till innehållet",
+  language: "Språk",
   switchLanguage: "Byt språk till engelska",
   theme: {
     toDark: "Byt till mörkt tema",
     toLight: "Byt till ljust tema",
   },
   sections: {
-    projects: "Projekt",
-    contact: "Kontakt",
+    about: "om mig",
+    projects: "projekt",
+    contact: "kontakt",
+  },
+  hero: {
+    // \u00AD is a soft hyphen, so the long word can break as "frontend-/utvecklare" when it doesn't fit
+    role: "frontend\u00ADutvecklare",
+    leadStrong: "React och Next.js, från Figma till lansering.",
+    leadRest: "Webbplatser och e-handel med headless commerce, CMS och SEO.",
+    seeProjects: "se mina projekt",
+    imageAlt: "Skärmbild av funktionen jämför produkter",
   },
   about: {
-    description:
-      "Frontendutvecklare med fokus på JavaScript-ekosystemet. Erfarenhet av att självständigt driva projekt från idé till lansering; från design i Figma och systemarkitektur till utveckling i React/Next.js, deployment och SEO-optimering. Har även erfarenhet av modern e-handelsutveckling med headless commerce, CMS-lösningar och integrationer mot externa system. Min tvärvetenskapliga akademiska bakgrund ger mig dessutom en särskilt god förståelse för UX, interaktionsdesign och användarbeteenden.",
+    heading: "Jag gillar att driva ett projekt hela vägen, från första skissen till sökresultatet.",
+    intro:
+      "Frontendutvecklare med fokus på JavaScript-ekosystemet. Erfarenhet av att självständigt driva projekt från idé till lansering; från design i Figma och systemarkitektur till utveckling i React/Next.js, deployment och SEO-optimering.",
+    ecommerce:
+      "Har även erfarenhet av modern e-handelsutveckling med headless commerce, CMS-lösningar och integrationer mot externa system.",
+    ux: "Min tvärvetenskapliga akademiska bakgrund ger mig dessutom en särskilt god förståelse för UX, interaktionsdesign och användarbeteenden.",
   },
+  stack: {
+    frontend: "frontend",
+    language: "språk",
+    styling: "styling",
+    content: "innehåll",
+    backend: "backend",
+    mobile: "mobil",
+    design: "design",
+  },
+  projectsHeading: "Utvalda projekt",
   projects: {
     1: {
       title: "Cadesto Fastigheter",
@@ -46,26 +71,27 @@ export const sv: Translations = {
         "En funktion på en e-handelssajt som låter användaren välja upp till fyra produkter och jämföra dem sida vid sida. Valda produkter samlas i en sticky bar, och jämförelsemodalen visar pris, lagerstatus och specifikationer, med en toggle för att visa endast skillnader. Byggd under en praktik med React, TypeScript, CSS och Framer Motion.",
     },
   },
+  projectKinds: {
+    internship: "praktik",
+    client: "kund",
+    group: "grupprojekt",
+    mobile: "mobil",
+    backend: "backend",
+  },
   projectLinks: {
-    site: "Besök sidan",
-    repo: "GitHub-repo",
+    site: "besök sidan",
+    repo: "github-repo",
   },
   projectImageAlt: (title) => `Skärmbild av ${title}`,
-  carousel: {
-    label: (title) => `Bilder från ${title}`,
-    previous: "Föregående bild",
-    next: "Nästa bild",
-    goTo: (n) => `Visa bild ${n}`,
-    noImage: "Ingen bild tillgänglig",
-  },
-  showAllProjects: (count) => `Visa alla projekt (${count})`,
-  showFewerProjects: "Visa färre projekt",
   cv: {
-    view: "Visa CV",
-    download: "Ladda ner CV",
+    view: "visa cv",
+    download: "ladda ner cv",
   },
   contact: {
-    email: "E-post",
-    phone: "Mobil",
+    question: "Behöver du en frontend\u00ADutvecklare?",
+    cta: "Skicka ett mejl.",
+    email: "e-post",
+    phone: "mobil",
   },
+  backToTop: "till toppen",
 };

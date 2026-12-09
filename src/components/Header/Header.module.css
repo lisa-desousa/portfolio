@@ -1,0 +1,75 @@
+/* fixed bar at the top: the same at every scroll position */
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  height: var(--nav-height);
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-line);
+  transition: background-color 0.3s;
+}
+
+.inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xl);
+}
+
+/* hidden until reached with Tab, then shown over the logo */
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip:focus {
+  left: var(--page-gutter);
+  top: var(--space-md);
+  z-index: 20;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.logo {
+  margin-right: auto;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.tilde {
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.nav {
+  display: flex;
+  gap: 28px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.nav a {
+  white-space: nowrap;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+@media (max-width: 767px) {
+  .nav {
+    display: none;
+  }
+}
+
+/* on a phone the CV buttons in the hero are enough */
+@media (max-width: 639px) {
+  .cv {
+    display: none;
+  }
+}

@@ -1,27 +1,154 @@
-.card {
-  composes: surface from "../../styles/surface.module.css";
-  composes: focus from "../../styles/scroll.module.css";
-  border-radius: var(--radius-lg);
-  padding: var(--space-box);
-  font-size: var(--font-size-base);
-  display: flex;
-  flex-direction: column;
+.list {
+  border-top: 1px solid var(--color-line);
 }
 
-.card:hover {
-  box-shadow: var(--shadow-md-hover);
-  color: var(--color-text-hover);
-  transition: all var(--transition-hover);
+.row {
+  border-bottom: 1px solid var(--color-line);
 }
 
-/* takes the free height, so the links and images line up across cards in the same row */
-.description {
-  flex: 1;
+/* title on the left, tags and the +/- on the right; the tags stay there when the row is open */
+.summary {
+  list-style: none;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 1fr auto 32px;
+  gap: var(--space-xl);
+  align-items: center;
+  padding: 26px 0;
+  transition: padding 0.25s var(--ease);
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary:hover {
+  padding-left: var(--space-md);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-h3);
+  line-height: 1.15;
+  transition: color 0.2s;
+}
+
+.summary:hover .title {
+  color: var(--color-accent);
+}
+
+.tags {
+  color: var(--color-muted);
+}
+
+/* + when closed, - when open */
+.plus {
+  position: relative;
+  width: 28px;
+  height: 28px;
+}
+
+.plus::before,
+.plus::after {
+  content: "";
+  position: absolute;
+  inset: 13px 4px;
+  background: var(--color-text);
+  transition: transform 0.3s var(--ease);
+}
+
+.plus::after {
+  transform: rotate(90deg);
+}
+
+.row[open] .plus::after {
+  transform: rotate(0);
+}
+
+.body {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--space-xl);
+  padding-bottom: 40px;
+}
+
+.text {
+  grid-column: 1 / span 5;
+}
+
+.text p {
+  margin: 0 0 var(--space-lg);
+  color: var(--color-muted);
+}
+
+.tagsBelow {
+  display: none;
 }
 
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-sm);
-  margin: var(--space-md) 0;
+  gap: var(--space-xl);
+}
+
+.link {
+  color: var(--color-accent);
+  font-size: 14px;
+}
+
+/* the screenshots side by side */
+.pictures {
+  grid-column: 7 / -1;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.pictures a {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+}
+
+.pictures img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+
+.pictures a:hover img {
+  transform: scale(1.03);
+}
+
+@media (max-width: 767px) {
+  .summary {
+    grid-template-columns: 1fr 28px;
+    gap: var(--space-lg);
+  }
+
+  .tags {
+    display: none;
+  }
+
+  .tagsBelow {
+    display: block;
+  }
+
+  .body {
+    grid-template-columns: 1fr;
+  }
+
+  .text,
+  .pictures {
+    grid-column: 1 / -1;
+  }
+
+  .pictures {
+    grid-auto-flow: row;
+  }
 }

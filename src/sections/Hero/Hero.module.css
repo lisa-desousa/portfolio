@@ -1,84 +1,139 @@
-.container {
-  /* stretch is like 100% but includes the margin */
-  width: stretch;
-  min-height: 60vh;
+/* fills the first screen, under the fixed header */
+.hero {
   display: flex;
-  justify-content: center;
-  flex-direction: column;
-  /* lets the title measure the hero's width with cqi units */
-  container-type: inline-size;
+  min-height: 100svh;
+  padding: calc(var(--nav-height) + var(--space-3xl)) 0 var(--space-4xl);
 }
 
-/* No section margin after the hero: the space around the title comes only from the centering above,
-   so there is as much above as below. The id selector is needed to win over
-   ".section + .section" in Section.module.css */
-:global(#hero) + :global(section) {
-  margin-top: 0;
+.inner {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.text {
+  grid-column: 1 / span 6;
+}
+
+.prompt {
+  min-height: 1.6em;
+  margin: 0 0 var(--space-xl);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--color-muted);
+}
+
+/* inline-block with a width in ch, so the intro can type it by growing the width */
+.command {
+  display: inline-block;
+  vertical-align: bottom;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: -0.2em;
+  background: var(--color-accent);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
 }
 
 .title {
-  --hero-indent: 1.5em;
-  /* Width of the longest line ("DEVELOPER" + indent) in em, measured in the browser:
-     "DEVELOPER" = 6.894em minus the spacing after the last letter (0.05em) = 6.844em,
-     + indent 1.5em = 8.344em, + a small margin so it never causes horizontal scrolling.
-     If the text, font, letter-spacing or indent changes, this number must be recalculated. */
-  --hero-width-em: 8.36;
+  font-size: var(--font-size-h1);
+  line-height: 1.04;
+  margin-bottom: var(--space-2xl);
+}
 
-  /* the title fills the full width */
-  font-size: clamp(
-    1.75rem,
-    100cqi / var(--hero-width-em),
-    var(--font-size-hero-max)
-  );
-  line-height: 1;
-  text-transform: uppercase;
-  letter-spacing: var(--letter-spacing-hero);
-  /* no side margin: the left edge lines up with the edge of the about box */
-  margin: 0;
-  /* Safari clips the gradient text at the element's edge and the letters stick out
-     above line-height 1, so the padding gives the gradient room */
-  padding-block: 0.1em;
+.role {
+  color: var(--color-muted);
+}
+
+.lead {
+  max-width: 42ch;
+  margin: 0 0 var(--space-2xl);
+  font-size: var(--font-size-lead);
+  color: var(--color-muted);
+}
+
+.lead strong {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.buttons {
   display: flex;
-  flex-direction: column;
-  gap: 0.1em;
-
-  background-image: var(--color-gradient-accent);
-  background-clip: text;
-  background-position: right;
-  background-size: 200%;
-  color: transparent;
-  /* the fade on scroll is handled by Section (scroll.module.css) */
-  animation: hero-shimmer 20s infinite alternate;
+  flex-wrap: wrap;
+  gap: var(--space-md);
 }
 
-.lower {
-  padding-left: var(--hero-indent);
+/* the screenshot in an editor-like window */
+.window {
+  grid-column: 7 / span 6;
+  display: block;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  text-decoration: none;
 }
 
-/* mobile: smaller indent so the title can be larger, and less height so there
-   isn't as much empty space around it */
-@media (max-width: 768px) {
-  .container {
-    min-height: 40svh;
-    /* space above the title so it doesn't end up under the buttons in the top right (about 64px
-       down), and as much below so the title stays centered */
-    padding-block: calc(var(--space-4xl) + var(--space-md));
-  }
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) 14px;
+  border-bottom: 1px solid var(--color-line);
+}
 
-  .title {
-    --hero-indent: 0.75em;
-    /* 6.844em + indent 0.75em = 7.594em, + a small margin */
-    --hero-width-em: 7.61;
+.bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-surface-2);
+}
+
+.bar span {
+  margin-left: var(--space-md);
+  color: var(--color-muted);
+}
+
+.picture {
+  aspect-ratio: 16 / 10.4;
+  overflow: hidden;
+}
+
+.picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.6s var(--ease);
+}
+
+.window:hover img {
+  transform: scale(1.03);
+}
+
+@media (max-width: 1023px) {
+  .text,
+  .window {
+    grid-column: 1 / -1;
   }
 }
 
-/* separate from Background's bg-animation, which moves the other way */
-@keyframes hero-shimmer {
-  0% {
-    background-position: right;
-  }
-  100% {
-    background-position: left;
+@media (max-width: 639px) {
+  .buttons a {
+    width: 100%;
   }
 }
-
