@@ -1,9 +1,19 @@
-.list {
-  border-top: 1px solid var(--color-line);
-}
-
 .row {
   border-bottom: 1px solid var(--color-line);
+  interpolate-size: allow-keywords;
+}
+
+/* opens like a drawer where the browser can animate <details>, instantly elsewhere */
+.row::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size var(--duration) var(--ease),
+    content-visibility var(--duration) allow-discrete;
+}
+
+.row[open]::details-content {
+  block-size: auto;
 }
 
 /* title on the left, tags and the +/- on the right; the tags stay there when the row is open */
@@ -14,34 +24,36 @@
   grid-template-columns: 1fr auto 32px;
   gap: var(--space-xl);
   align-items: center;
-  padding: 26px 0;
-  transition: padding 0.25s var(--ease);
+  padding: var(--space-xl) 0;
 }
 
 .summary::-webkit-details-marker {
   display: none;
 }
 
-.summary:hover {
-  padding-left: var(--space-md);
-}
-
 .title {
   margin: 0;
   font-size: var(--font-size-h3);
   line-height: 1.15;
-  transition: color 0.2s;
+  transition: color var(--duration-fast);
 }
 
-.summary:hover .title {
+/* accent while open, and as a preview of that on hover */
+.row[open] .title {
   color: var(--color-accent);
+}
+
+@media (hover: hover) {
+  .summary:hover .title {
+    color: var(--color-accent);
+  }
 }
 
 .tags {
   color: var(--color-muted);
 }
 
-/* + when closed, - when open */
+/* + when closed, - when open: the vertical bar shrinks along with the drawer */
 .plus {
   position: relative;
   width: 28px;
@@ -54,22 +66,19 @@
   position: absolute;
   inset: 13px 4px;
   background: var(--color-text);
-  transition: transform 0.3s var(--ease);
 }
 
 .plus::after {
-  transform: rotate(90deg);
+  inset: 4px 13px;
+  transition: transform var(--duration) var(--ease);
 }
 
 .row[open] .plus::after {
-  transform: rotate(0);
+  transform: scaleY(0);
 }
 
 .body {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: var(--space-xl);
-  padding-bottom: 40px;
+  padding-bottom: var(--space-2xl);
 }
 
 .text {
@@ -93,7 +102,7 @@
 
 .link {
   color: var(--color-accent);
-  font-size: 14px;
+  font-size: var(--font-size-ui);
 }
 
 /* the screenshots side by side */
@@ -106,23 +115,15 @@
 }
 
 .pictures a {
-  display: block;
   aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background: var(--color-surface);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-md);
 }
 
-.pictures img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s var(--ease);
-}
-
-.pictures a:hover img {
-  transform: scale(1.03);
+/* stacked up to iPad landscape, so the screenshots get the full width */
+@media (max-width: 1199px) {
+  .text,
+  .pictures {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 767px) {
@@ -138,16 +139,9 @@
   .tagsBelow {
     display: block;
   }
+}
 
-  .body {
-    grid-template-columns: 1fr;
-  }
-
-  .text,
-  .pictures {
-    grid-column: 1 / -1;
-  }
-
+@media (max-width: 639px) {
   .pictures {
     grid-auto-flow: row;
   }

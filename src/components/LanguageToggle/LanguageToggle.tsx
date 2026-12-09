@@ -1,8 +1,7 @@
 import { useLanguage } from "../../i18n/LanguageContext.ts";
-import type { Language } from "../../types/TranslationsType";
+import { languages, type Language } from "../../types/TranslationsType";
 import styles from "./LanguageToggle.module.css";
 
-const languages: Language[] = ["sv", "en"];
 // read out by screen readers instead of the letters "s v"
 const names: Record<Language, string> = { sv: "Svenska", en: "English" };
 

@@ -2,7 +2,7 @@ import Section from "../../components/Section/Section.tsx";
 import { projects } from "../../data/Projects.ts";
 import { useLanguage } from "../../i18n/LanguageContext.ts";
 import ProjectCard from "./ProjectCard.tsx";
-import styles from "./ProjectCard.module.css";
+import styles from "./Projects.module.css";
 
 export default function Projects() {
   const { t } = useLanguage();

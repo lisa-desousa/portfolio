@@ -4,6 +4,8 @@ import LanguageToggle from "../LanguageToggle/LanguageToggle.tsx";
 import ThemeToggle from "../ThemeToggle/ThemeToggle.tsx";
 import styles from "./Header.module.css";
 
+const sectionIds = ["about", "projects", "contact"] as const;
+
 export default function Header() {
   const { lang, t } = useLanguage();
 
@@ -15,19 +17,15 @@ export default function Header() {
           {t.skipLink}
         </a>
         <a className={styles.logo} href="#top">
-          <span className={styles.tilde}>~/</span>lisa-desousa
+          <span className="tilde">~/</span>lisa-desousa
         </a>
 
         <nav className={styles.nav}>
-          <a className="link" href="#about">
-            {t.sections.about}
-          </a>
-          <a className="link" href="#projects">
-            {t.sections.projects}
-          </a>
-          <a className="link" href="#contact">
-            {t.sections.contact}
-          </a>
+          {sectionIds.map((id) => (
+            <a key={id} className="link" href={`#${id}`}>
+              {t.sections[id]}
+            </a>
+          ))}
         </nav>
 
         <div className={styles.tools}>

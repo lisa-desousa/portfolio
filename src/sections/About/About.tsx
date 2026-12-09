@@ -8,9 +8,9 @@ export default function About() {
 
   return (
     <Section id="about" label={t.sections.about}>
-      <div className={styles.grid}>
+      <div className="grid-12">
         <div className={styles.main}>
-          <h2 className={styles.heading}>{t.about.heading}</h2>
+          <h2>{t.about.heading}</h2>
           <p className={styles.intro}>{t.about.intro}</p>
           <p className={styles.more}>{t.about.ecommerce}</p>
         </div>

@@ -1,8 +1,9 @@
 import type { Language } from "../types/TranslationsType";
+import { asset } from "../utils/asset.ts";
 
 export const cvFiles: Record<Language, string> = {
-  sv: `${import.meta.env.BASE_URL}cv_sv.pdf`,
-  en: `${import.meta.env.BASE_URL}cv_en.pdf`,
+  sv: asset("cv_sv.pdf"),
+  en: asset("cv_en.pdf"),
 };
 
 export const cvDownloadName = "Lisa_de_Sousa_Mestre_CV.pdf";

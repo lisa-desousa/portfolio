@@ -40,35 +40,35 @@ export const sv: Translations = {
   },
   projectsHeading: "Utvalda projekt",
   projects: {
-    1: {
+    "compare-products": {
+      title: "Jämför produkter",
+      description:
+        "En funktion på en e-handelssajt som låter användaren välja upp till fyra produkter och jämföra dem sida vid sida. Valda produkter samlas i en sticky bar, och jämförelsemodalen visar pris, lagerstatus och specifikationer, med en toggle för att visa endast skillnader. Byggd under en praktik med React, TypeScript, CSS och Framer Motion.",
+    },
+    cadesto: {
       title: "Cadesto Fastigheter",
       description:
         "Cadesto är ett fastighetsbolag som fokuserar på att erbjuda moderna och hållbara bostäder. Webbplatsen är designad och byggd från grunden utifrån företagets kravspec med teknologier såsom Next.js, Tailwind och Sanity.",
     },
-    2: {
-      title: "Rick & Morty App",
-      description:
-        "En mobilapp byggd med React Native, Expo Router och TypeScript. Appen låter användare bläddra bland karaktärer från serien Rick & Morty, se detaljer, spara favoriter och söka/filtera karaktärer.",
-    },
-    3: {
+    "dog-app": {
       title: "DogApp",
       description:
         "DogApp är en fullstack-applikation byggd med bl.a. React, Express och MySQL. Applikationen gjordes som ett grupparbete med syfte att utveckla samarbetsförmåga och agil metodik.",
     },
-    4: {
-      title: "Backend med Express",
+    "rick-and-morty": {
+      title: "Rick & Morty App",
       description:
-        "Databasdesign och backend-utveckling med Express och MySQL. Projektet utgick från kunskapsdomänen 'Biograf' och syftade till att skapa ett REST-API som hanterar data relaterat till filmer, salonger och visningar.",
+        "En mobilapp byggd med React Native, Expo Router och TypeScript. Appen låter användare bläddra bland karaktärer från serien Rick & Morty, se detaljer, spara favoriter och söka/filtera karaktärer.",
     },
-    5: {
+    "image-modal": {
       title: "Produktbildsmodal",
       description:
         "En modal för desktop på en e-handelssajt som visar produktbilder i större format. Klickar man på bilden zoomas den in, och det inzoomade området följer muspekaren så att användaren kan se produktens detaljer på nära håll. Byggd med React, TypeScript och CSS under en praktik.",
     },
-    6: {
-      title: "Jämför produkter",
+    "cinema-backend": {
+      title: "Backend med Express",
       description:
-        "En funktion på en e-handelssajt som låter användaren välja upp till fyra produkter och jämföra dem sida vid sida. Valda produkter samlas i en sticky bar, och jämförelsemodalen visar pris, lagerstatus och specifikationer, med en toggle för att visa endast skillnader. Byggd under en praktik med React, TypeScript, CSS och Framer Motion.",
+        "Databasdesign och backend-utveckling med Express och MySQL. Projektet utgick från kunskapsdomänen 'Biograf' och syftade till att skapa ett REST-API som hanterar data relaterat till filmer, salonger och visningar.",
     },
   },
   projectKinds: {

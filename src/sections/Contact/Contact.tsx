@@ -1,5 +1,5 @@
 import Section from "../../components/Section/Section.tsx";
-import { aboutData } from "../../data/About.ts";
+import { fullName } from "../../data/About.ts";
 import { contactInfo } from "../../data/ContactInfo.ts";
 import { useLanguage } from "../../i18n/LanguageContext.ts";
 import styles from "./Contact.module.css";
@@ -16,39 +16,38 @@ export default function Contact() {
 
   return (
     <Section id="contact" label={t.sections.contact} className={styles.section}>
-      <div className={styles.column}>
-        <p className={styles.big}>
-          {t.contact.question}
-          <br />
-          {/* turns the accent color on hover, like the project titles */}
-          <a href={`mailto:${contactInfo.email}`}>{t.contact.cta}</a>
-        </p>
+      <p className={styles.big}>
+        {t.contact.question}
+        <br />
+        <a className="link" href={`mailto:${contactInfo.email}`}>
+          {t.contact.cta}
+        </a>
+      </p>
 
-        <ul className={styles.rows}>
-          {rows.map((row) => (
-            <li key={row.href}>
-              <span className={styles.rowLabel}>{row.label}</span>
-              <a
-                className="link"
-                href={row.href}
-                target={row.external ? "_blank" : undefined}
-                rel={row.external ? "noreferrer" : undefined}
-              >
-                {row.text}
-              </a>
-            </li>
-          ))}
-        </ul>
+      <ul className={styles.rows}>
+        {rows.map((row) => (
+          <li key={row.href}>
+            <span className={styles.rowLabel}>{row.label}</span>
+            <a
+              className="link"
+              href={row.href}
+              target={row.external ? "_blank" : undefined}
+              rel={row.external ? "noreferrer" : undefined}
+            >
+              {row.text}
+            </a>
+          </li>
+        ))}
+      </ul>
 
-        <footer className={`mono ${styles.footer}`}>
-          <span>
-            © {new Date().getFullYear()} {aboutData.name}
-          </span>
-          <a className="link" href="#top">
-            {t.backToTop} ↑
-          </a>
-        </footer>
-      </div>
+      <footer className={`mono ${styles.footer}`}>
+        <span>
+          © {new Date().getFullYear()} {fullName}
+        </span>
+        <a className="link" href="#top">
+          {t.backToTop} ↑
+        </a>
+      </footer>
     </Section>
   );
 }

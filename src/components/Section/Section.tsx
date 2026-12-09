@@ -12,14 +12,14 @@ type SectionProps = {
 export default function Section(props: SectionProps) {
   return (
     <section id={props.id} className={`${styles.section} ${props.className ?? ""}`}>
-      <div className={`wrap ${styles.inner}`}>
+      <div className="wrap">
         {props.label && (
           <p className={`mono ${styles.label}`}>
-            <span className={styles.tilde}>~/</span>
+            <span className="tilde">~/</span>
             {props.label.replaceAll(" ", "-")}
           </p>
         )}
-        {props.title && <h2 className={styles.title}>{props.title}</h2>}
+        {props.title && <h2>{props.title}</h2>}
         {props.children}
       </div>
     </section>

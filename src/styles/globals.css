@@ -14,11 +14,11 @@ body {
   margin: 0;
   background-color: var(--color-bg);
   color: var(--color-text);
-  font: 400 var(--font-size-body) / 1.65 var(--font-body);
+  font: 400 var(--font-size-body) / 1.65 var(--font-sans);
   -webkit-font-smoothing: antialiased;
   transition:
-    background-color 0.3s,
-    color 0.3s;
+    background-color var(--duration),
+    color var(--duration);
 }
 
 img {
@@ -30,13 +30,28 @@ a {
   color: inherit;
 }
 
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
 h1,
 h2,
 h3 {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-weight: 400;
   letter-spacing: var(--letter-spacing-display);
   margin-top: 0;
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  line-height: 1.1;
+  margin-bottom: var(--space-3xl);
 }
 
 :focus-visible {
@@ -51,21 +66,50 @@ h3 {
   padding: 0 var(--page-gutter);
 }
 
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--space-xl);
+}
+
 /* small monospace text: labels, tags, contact rows */
 .mono {
   font-family: var(--font-mono);
   font-size: var(--font-size-small);
 }
 
-/* text link: the underline draws in on hover */
-.link {
-  text-decoration: none;
-  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
-  transition: background-size 0.3s var(--ease);
+/* the "~/" in front of paths */
+.tilde {
+  color: var(--color-accent);
+  font-weight: 500;
 }
 
-.link:hover {
-  background-size: 100% 1px;
+/* Hover effects only apply on devices that can hover, so a tap never leaves one stuck.
+   Controls change color on hover and while pressed, text links draw their underline,
+   larger clickable areas turn accent, and framed images dim slightly. */
+
+/* text link: the underline draws in on hover, thicker on larger text */
+.link {
+  --underline: max(1px, 0.04em);
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 var(--underline) no-repeat;
+  transition: background-size var(--duration) var(--ease);
+}
+
+.frame {
+  display: block;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+}
+
+.frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity var(--duration-fast);
 }
 
 /* buttons: one primary (filled accent) and one secondary (outlined) */
@@ -74,24 +118,15 @@ h3 {
   align-items: center;
   justify-content: center;
   gap: var(--space-sm);
-  height: 44px;
-  padding: 0 20px;
+  height: var(--control-height);
+  padding: 0 var(--space-xl);
   border-radius: var(--radius-sm);
-  font: 500 14px / 1 var(--font-mono);
+  font: 500 var(--font-size-ui) / 1 var(--font-mono);
   text-decoration: none;
   white-space: nowrap;
   transition:
-    transform 0.2s,
-    border-color 0.2s,
-    filter 0.2s;
-}
-
-.btn:hover {
-  transform: translateY(-2px);
-}
-
-.btn:active {
-  transform: scale(0.97);
+    border-color var(--duration-fast),
+    filter var(--duration-fast);
 }
 
 .btn-primary {
@@ -99,17 +134,41 @@ h3 {
   color: var(--color-on-fill);
 }
 
-.btn-primary:hover {
-  filter: brightness(1.08);
-}
-
 .btn-secondary {
   border: 1px solid var(--color-line);
   color: var(--color-text);
 }
 
-.btn-secondary:hover {
+.btn-primary:active {
+  filter: brightness(1.08);
+}
+
+.btn-secondary:active {
   border-color: var(--color-text);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    background-size: 100% var(--underline);
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.08);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--color-text);
+  }
+
+  .frame:hover img {
+    opacity: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

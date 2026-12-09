@@ -12,15 +12,15 @@
   --color-accent: #2451d6;
   --color-fill: #2451d6;
   --color-on-fill: #ffffff;
-}
 
-:root {
-  --font-display: "Geist Variable", system-ui, sans-serif;
-  --font-body: "Geist Variable", system-ui, sans-serif;
+  --font-sans: "Geist Variable", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --font-size-body: 17px;
+  --font-size-body-sm: 16px;
   --font-size-lead: 19px;
+  --font-size-ui-lg: 15px;
+  --font-size-ui: 14px;
   --font-size-small: 13px;
   --font-size-h1: clamp(44px, 5.6vw, 92px);
   --font-size-h2: clamp(30px, 3.2vw, 48px);
@@ -28,7 +28,6 @@
   --font-size-big: clamp(40px, 6vw, 96px);
   --letter-spacing-display: -0.005em;
 
-  --space-xs: 4px;
   --space-sm: 8px;
   --space-md: 12px;
   --space-lg: 16px;
@@ -36,7 +35,6 @@
   --space-2xl: 32px;
   --space-3xl: 48px;
   --space-4xl: 64px;
-  --space-5xl: 96px;
   --space-section: 120px;
 
   /* side margin of the content; on very wide screens the content stops at --page-max */
@@ -44,16 +42,20 @@
   --page-max: 1440px;
   --nav-height: 72px;
 
+  --control-height: 44px;
+
   --radius-sm: 8px;
   --radius-md: 10px;
 
   --ease: cubic-bezier(0.65, 0, 0.35, 1);
-  --transition-hover: 0.25s var(--ease);
+  --duration-fast: 0.2s;
+  --duration: 0.3s;
 }
 
 @media (max-width: 1023px) {
   :root {
     --page-gutter: 48px;
+    --space-section: 96px;
   }
 }
 
@@ -61,7 +63,7 @@
   :root {
     --page-gutter: 24px;
     --nav-height: 60px;
-    --space-section: 96px;
+    --space-section: var(--space-4xl);
   }
 }
 

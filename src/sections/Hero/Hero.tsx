@@ -1,4 +1,4 @@
-import { aboutData } from "../../data/About.ts";
+import { fullName } from "../../data/About.ts";
 import { cvFiles } from "../../data/CV.ts";
 import { heroImage } from "../../data/Projects.ts";
 import { useLanguage } from "../../i18n/LanguageContext.ts";
@@ -10,7 +10,7 @@ export default function Hero() {
 
   return (
     <section id="top" className={styles.hero}>
-      <div className={`wrap ${styles.inner}`}>
+      <div className={`wrap grid-12 ${styles.inner}`}>
         <div className={styles.text}>
           <p className={styles.prompt} aria-hidden="true">
             ${" "}
@@ -21,7 +21,7 @@ export default function Hero() {
           </p>
 
           <h1 className={styles.title} data-intro-step="name">
-            {aboutData.name}, <span className={styles.role}>{t.hero.role}</span>
+            {fullName}, <span className={styles.role}>{t.hero.role}</span>
           </h1>
 
           <p className={styles.lead} data-intro-step="lead">
@@ -43,7 +43,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <a className={styles.window} href="#projects" data-intro-step="window">
+        <a className={`frame ${styles.window}`} href="#projects" data-intro-step="window">
           <div className={styles.bar} aria-hidden="true">
             <i />
             <i />

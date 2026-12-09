@@ -1,6 +1,4 @@
-import type { ContactInfo } from "../types/ContactInfoType";
-
-export const contactInfo: ContactInfo = {
+export const contactInfo = {
   email: "lisa.desousamestre@gmail.com",
   phone: "+46704146602",
   phoneDisplay: "+46 70 414 66 02",

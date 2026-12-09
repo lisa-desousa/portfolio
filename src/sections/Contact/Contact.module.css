@@ -1,49 +1,27 @@
-/* the last section fills the screen, with the footer at the bottom */
 .section {
-  display: flex;
-  flex-direction: column;
-  min-height: 100svh;
   padding-bottom: var(--space-2xl);
-}
-
-.section > * {
-  width: 100%;
-  flex: 1;
-}
-
-.column {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
 }
 
 .big {
   margin: 0 0 var(--space-3xl);
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-size: var(--font-size-big);
   line-height: 1.04;
   letter-spacing: var(--letter-spacing-display);
 }
 
 .big a {
-  text-decoration: none;
-  transition: color 0.25s;
-}
-
-.big a:hover {
   color: var(--color-accent);
 }
 
 .rows {
   display: grid;
   gap: var(--space-md);
-  margin: 0;
+  margin: 0 0 var(--space-4xl);
   padding: 0;
   list-style: none;
   font-family: var(--font-mono);
-  font-size: 15px;
-  /* keeps space above the footer when the content fills the screen */
-  margin-bottom: var(--space-4xl);
+  font-size: var(--font-size-ui-lg);
 }
 
 .rowLabel {
@@ -56,7 +34,6 @@
   display: flex;
   justify-content: space-between;
   gap: var(--space-lg);
-  margin-top: auto;
   padding-top: var(--space-xl);
   border-top: 1px solid var(--color-line);
 }

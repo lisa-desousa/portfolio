@@ -1,11 +1,7 @@
 import { useEffect, useState } from "react";
-import type { Language } from "../types/TranslationsType";
+import { isLanguage, type Language } from "../types/TranslationsType";
 import { loadSetting, saveSetting } from "../utils/storage.ts";
 import { LanguageContext, translations } from "./LanguageContext.ts";
-
-function isLanguage(value: string | null): value is Language {
-  return value === "sv" || value === "en";
-}
 
 function getInitialLanguage(): Language {
   const saved = loadSetting("lang");

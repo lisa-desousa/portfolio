@@ -1,3 +1,11 @@
+export type ProjectId =
+  | "compare-products"
+  | "cadesto"
+  | "dog-app"
+  | "rick-and-morty"
+  | "image-modal"
+  | "cinema-backend";
+
 export type ProjectLinkType = "site" | "repo";
 
 export type ProjectLink = {
@@ -9,11 +17,9 @@ export type ProjectLink = {
 export type ProjectKind = "internship" | "client" | "group" | "mobile" | "backend";
 
 export type Project = {
-  id: number;
+  id: ProjectId;
   kind: ProjectKind;
-  // technologies, shown lowercase after the kind ("internship · react · typescript")
   tech: string[];
-  // shown side by side when the row is open; none means no image column
   images: string[];
   links: ProjectLink[];
 };

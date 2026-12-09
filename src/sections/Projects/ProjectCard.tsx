@@ -14,6 +14,7 @@ export default function ProjectCard(props: ProjectCardProps) {
   const text = t.projects[props.id];
   const tags = [t.projectKinds[props.kind], ...props.tech].join(" · ");
   const firstLink = props.links[0]?.url;
+  const alt = t.projectImageAlt(text.title);
 
   return (
     <details className={styles.row} open={props.open}>
@@ -23,7 +24,7 @@ export default function ProjectCard(props: ProjectCardProps) {
         <span className={styles.plus} aria-hidden="true" />
       </summary>
 
-      <div className={styles.body}>
+      <div className={`grid-12 ${styles.body}`}>
         <div className={styles.text}>
           <p>{text.description}</p>
           {/* on a phone the tags in the summary are hidden, so they are shown here */}
@@ -48,6 +49,7 @@ export default function ProjectCard(props: ProjectCardProps) {
             {props.images.map((src, i) => (
               <a
                 key={src}
+                className="frame"
                 href={firstLink}
                 target="_blank"
                 rel="noreferrer"
@@ -56,11 +58,7 @@ export default function ProjectCard(props: ProjectCardProps) {
               >
                 <img
                   src={src}
-                  alt={
-                    props.images.length > 1
-                      ? `${t.projectImageAlt(text.title)} (${i + 1}/${props.images.length})`
-                      : t.projectImageAlt(text.title)
-                  }
+                  alt={props.images.length > 1 ? `${alt} (${i + 1}/${props.images.length})` : alt}
                   loading="lazy"
                 />
               </a>
