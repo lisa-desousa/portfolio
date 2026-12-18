@@ -6,6 +6,10 @@ import About from "./sections/About/About.tsx";
 import Projects from "./sections/Projects/Projects.tsx";
 import Contact from "./sections/Contact/Contact.tsx";
 
+
+// GÅ IGENOM ALL COPY
+// EDIT PROFILE ON GITHUB
+// 
 function App() {
   return (
     <LanguageProvider>
