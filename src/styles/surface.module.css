@@ -1,7 +1,0 @@
-/* Shared "glass" surface for boxes on top of the background.
-   Only holds what every box shares, so nothing has to be overridden. */
-.surface {
-  background-color: var(--color-bg-default);
-  backdrop-filter: var(--blur-surface);
-  box-shadow: var(--shadow-md);
-}

@@ -1,70 +1,60 @@
 /* The intro is driven by data-intro on <html> (set in index.html, changed in Intro.tsx):
-   - waiting: waiting for the fonts. The hero title is fully hidden by its mask, the rest of the page is hidden.
-   - writing: the hero title is revealed line by line, as if it were being written.
-   - sliding: the page slides up into place and the rest of the content fades in (animated in Intro.tsx). */
+   - waiting: waiting for the fonts. Everything except the hero's prompt is hidden.
+   - playing: the prompt types "whoami", then the name answers, then the line, the buttons and
+     the window come in, and last the header and the rest of the page.
+   When data-intro is removed every element is simply in its normal state, so nothing jumps.
+   The steps are marked with data-intro-step in sections/Hero. */
 
-html[data-intro="waiting"] #page > :not(#hero),
-html[data-intro="writing"] #page > :not(#hero),
-html[data-intro="waiting"] #controls,
-html[data-intro="writing"] #controls {
-  visibility: hidden;
+html[data-intro] #site-header,
+html[data-intro] #page > :not(#top),
+html[data-intro] [data-intro-step] {
+  opacity: 0;
 }
 
-/* One mask per line (top and bottom half of the title). Each mask is 250% wide: black on the left,
-   transparent on the right, with a soft edge between. Position 100% = hidden, 0% = whole line visible.
-   -webkit- versions for older Safari. */
-html[data-intro="waiting"] #hero-title,
-html[data-intro="writing"] #hero-title {
-  -webkit-mask-image:
-    linear-gradient(90deg, #000 45%, transparent 55%),
-    linear-gradient(90deg, #000 45%, transparent 55%);
-  mask-image:
-    linear-gradient(90deg, #000 45%, transparent 55%),
-    linear-gradient(90deg, #000 45%, transparent 55%);
-  -webkit-mask-size: 250% 50%;
-  mask-size: 250% 50%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position:
-    100% 0%,
-    100% 100%;
-  mask-position:
-    100% 0%,
-    100% 100%;
+html[data-intro] [data-intro-step="name"] {
+  transform: translateY(16px);
 }
 
-/* Replaces the title's gradient animation while it is written; the gradient stays at its start
-   and continues from there after the intro. Intro.tsx waits for hero-write to end (animationend),
-   so the duration is only set here */
-html[data-intro="writing"] #hero-title {
-  animation: hero-write 1.4s forwards;
+html[data-intro] [data-intro-step="window"] {
+  transform: translateY(24px) scale(0.98);
 }
 
-@keyframes hero-write {
-  0% {
-    -webkit-mask-position:
-      100% 0%,
-      100% 100%;
-    mask-position:
-      100% 0%,
-      100% 100%;
-    animation-timing-function: ease-in-out;
+/* typed one letter at a time: "whoami" is 6 characters of a monospace font, so 6 steps of 1ch */
+html[data-intro] #prompt-text {
+  width: 0;
+}
+
+html[data-intro="playing"] #prompt-text {
+  animation: intro-type 0.55s steps(6, end) 0.25s forwards;
+}
+
+html[data-intro="playing"] [data-intro-step="name"] {
+  animation: intro-show 0.7s var(--ease) 0.95s forwards;
+}
+
+html[data-intro="playing"] [data-intro-step="lead"] {
+  animation: intro-show 0.7s var(--ease) 1.15s forwards;
+}
+
+html[data-intro="playing"] [data-intro-step="window"] {
+  animation: intro-show 0.9s var(--ease) 1.3s forwards;
+}
+
+/* Intro.tsx ends the intro when this last animation is done */
+html[data-intro="playing"] #site-header,
+html[data-intro="playing"] #page > :not(#top) {
+  animation: intro-show 0.6s ease 1.8s forwards;
+}
+
+@keyframes intro-type {
+  to {
+    width: 6ch;
   }
-  50% {
-    -webkit-mask-position:
-      0% 0%,
-      100% 100%;
-    mask-position:
-      0% 0%,
-      100% 100%;
-    animation-timing-function: ease-in-out;
-  }
-  100% {
-    -webkit-mask-position:
-      0% 0%,
-      0% 100%;
-    mask-position:
-      0% 0%,
-      0% 100%;
+}
+
+@keyframes intro-show {
+  to {
+    opacity: 1;
+    transform: none;
   }
 }

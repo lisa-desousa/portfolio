@@ -7,73 +7,173 @@
 }
 
 html {
-  scroll-behavior: smooth;
-}
-
-/* Shared by body and the buttons in the top right (Controls). On large screens the content never
-   gets wider than 1400px; the margin grows instead so the content stays centered.
-   % is relative to the width where the variable is used, which is the screen width for both body
-   and fixed elements. */
-:root {
-  --page-gutter: max(
-    clamp(var(--space-4xl), 8vw, 160px),
-    calc((100% - 1400px) / 2)
-  );
-}
-
-@media (max-width: 1024px) {
-  :root {
-    --page-gutter: var(--space-lg);
-  }
-}
-
-/* Mobile and tablet: a solid page background, visible at the screen edges where the gradient fades
-   out (Background.module.css) and in Safari's bars, so they blend in with the page */
-@media (max-width: 1024px), (pointer: coarse) {
-  html {
-    background-color: var(--color-page-bg);
-  }
+  background-color: var(--color-bg);
+  transition: background-color var(--duration);
 }
 
 body {
   margin: 0;
-  padding: 0 var(--page-gutter) var(--space-3xl);
-  font-family: var(--font-body);
-  /* the fonts only come in one weight, so the browser's faked bold/italic is turned off */
-  font-synthesis: none;
   color: var(--color-text);
-  letter-spacing: var(--letter-spacing-body);
+  font: 400 var(--font-size-body) / 1.65 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: color var(--duration);
+}
+
+img {
+  display: block;
+  max-width: 100%;
 }
 
 a {
-  color: var(--color-accent-strong);
+  color: inherit;
 }
 
-h1 {
-  font-family: var(--font-h1);
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
 }
 
+h1,
 h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-header);
-  letter-spacing: var(--letter-spacing-header);
+h3 {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  letter-spacing: var(--letter-spacing-display);
   margin-top: 0;
 }
 
-/* Removes the font's extra space above and below the letters. The font's cap height is lower than
-   the letters, so they stick up a little; the padding compensates. Only where text-box is
-   supported, otherwise the padding would just be extra space. */
-@supports (text-box: trim-both cap alphabetic) {
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    text-box: trim-both cap alphabetic;
-    padding-top: 0.065em;
+h2 {
+  font-size: var(--font-size-h2);
+  line-height: 1.1;
+  margin-bottom: var(--space-3xl);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* the page's content column, shared by the header and every section */
+.wrap {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--page-gutter);
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--space-xl);
+}
+
+.mono,
+.mono-lg {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+}
+
+.mono-lg {
+  font-size: var(--font-size-ui-lg);
+}
+
+.tilde {
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+/* Hover effects only apply on devices that can hover, so a tap never leaves one stuck. */
+
+/* the underline is thicker on larger text */
+.link {
+  --underline: max(1px, 0.04em);
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 var(--underline) no-repeat;
+  transition: background-size var(--duration) var(--ease);
+}
+
+.frame {
+  display: block;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+}
+
+.frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity var(--duration-fast);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--control-height);
+  padding: 0 var(--space-xl);
+  border-radius: var(--radius-sm);
+  font: 500 var(--font-size-ui) / 1 var(--font-mono);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    border-color var(--duration-fast),
+    filter var(--duration-fast);
+}
+
+.btn-primary {
+  background: var(--color-fill);
+  color: var(--color-on-fill);
+}
+
+.btn-secondary {
+  border: 1px solid var(--color-line);
+  color: var(--color-text);
+}
+
+.btn-primary:active {
+  filter: brightness(1.08);
+}
+
+.btn-secondary:active {
+  border-color: var(--color-text);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    background-size: 100% var(--underline);
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.08);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--color-text);
+  }
+
+  .frame:hover img {
+    opacity: 0.9;
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

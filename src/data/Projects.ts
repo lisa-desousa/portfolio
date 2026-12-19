@@ -1,55 +1,51 @@
 import type { Project } from "../types/ProjectType";
+import { asset } from "../utils/asset.ts";
 
-const img = (file: string) => `${import.meta.env.BASE_URL}${file}`;
-
-// title, description and link texts are in data/locales (keyed by id), since they are translated
-// the projects are shown in this order, so the ids don't follow it
+// title and description are in data/locales (keyed by id), since they are translated
 export const projects: Project[] = [
   {
-    id: 6,
-    featured: true,
-    images: [
-      img("compare_bar_desktop.webp"),
-      img("compare_modal_desktop.webp"),
-      img("compare_mobile.webp"),
-    ],
-    links: [{ type: "site", url: "https://tripoint.com/" }],
+    id: "compare-products",
+    kind: "internship",
+    tech: ["react", "typescript", "framer motion"],
+    images: [asset("compare_modal_desktop.webp"), asset("compare_mobile.webp")],
+    link: { type: "site", url: "https://tripoint.com/" },
   },
   {
-    id: 1,
-    featured: true,
-    images: [img("cadesto_mockup.webp"), img("cadesto_mockup_2device.webp")],
-    links: [{ type: "site", url: "https://www.cadestofastigheter.se/" }],
+    id: "cadesto",
+    kind: "client",
+    tech: ["next.js", "tailwind", "sanity"],
+    images: [asset("cadesto_mockup_2device.webp"), asset("cadesto_mockup.webp")],
+    link: { type: "site", url: "https://www.cadestofastigheter.se/" },
   },
   {
-    id: 3,
-    featured: true,
-    images: [img("dogapp_mockup.webp")],
-    links: [{ type: "site", url: "https://dog-app-thwi.vercel.app/" }],
+    id: "dog-app",
+    kind: "group",
+    tech: ["react", "express", "mysql"],
+    images: [asset("dogapp_mockup.webp")],
+    link: { type: "site", url: "https://dog-app-thwi.vercel.app/" },
   },
   {
-    id: 2,
-    images: [img("rick_morty_mockup.webp")],
-    links: [
-      {
-        type: "repo",
-        url: "https://github.com/lisa-desousa/rick_and_morty_app",
-      },
-    ],
+    id: "rick-and-morty",
+    kind: "mobile",
+    tech: ["react native", "expo router", "typescript"],
+    images: [asset("rick_morty_mockup.webp")],
+    link: { type: "repo", url: "https://github.com/lisa-desousa/rick_and_morty_app" },
   },
   {
-    id: 5,
-    images: [img("image_modal.webp"), img("image_modal_zoomed.webp")],
-    links: [{ type: "site", url: "https://sneakysteve.com/" }],
+    id: "image-modal",
+    kind: "internship",
+    tech: ["react", "typescript", "css"],
+    images: [asset("image_modal.webp"), asset("image_modal_zoomed.webp")],
+    link: { type: "site", url: "https://sneakysteve.com/" },
   },
   {
-    id: 4,
-    images: [img("backend.webp")],
-    links: [
-      {
-        type: "repo",
-        url: "https://github.com/lisa-desousa/f25d_backend_slutprojekt",
-      },
-    ],
+    id: "cinema-backend",
+    kind: "backend",
+    tech: ["express", "mysql"],
+    images: [asset("backend.webp")],
+    link: { type: "repo", url: "https://github.com/lisa-desousa/f25d_backend_slutprojekt" },
   },
 ];
+
+// shown in the hero's window, with "<id>.tsx" in its title bar
+export const featured = projects[0];

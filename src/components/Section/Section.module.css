@@ -1,7 +1,14 @@
-.section + .section {
-  margin-top: var(--space-section);
+.section {
+  padding: var(--space-section) 0 var(--space-4xl);
 }
 
-.animated {
-  composes: focus from "../../styles/scroll.module.css";
+@media (max-width: 1023px) {
+  .section {
+    padding-bottom: 0;
+  }
+}
+
+.label {
+  color: var(--color-muted);
+  margin: 0 0 var(--space-lg);
 }

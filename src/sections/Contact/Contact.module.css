@@ -1,34 +1,43 @@
 .section {
-  composes: surface from "../../styles/surface.module.css";
-  width: 100%;
-  max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
-  padding: var(--space-box);
-  border-radius: var(--radius-xl);
+  padding-bottom: var(--space-2xl);
 }
 
-.links {
-  display: flex;
-  flex-wrap: wrap;
+.big {
+  margin: 0 0 var(--space-3xl);
+  font-size: var(--font-size-big);
+  line-height: var(--line-height-display);
+  letter-spacing: var(--letter-spacing-display);
+}
+
+.big a {
+  color: var(--color-accent);
+}
+
+.rows {
+  display: grid;
   gap: var(--space-md);
+  margin: 0 0 var(--space-4xl);
+  padding: 0;
+  list-style: none;
 }
 
-.link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-sm);
-  padding: var(--space-sm) var(--space-lg);
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--color-accent);
-  color: var(--color-text);
-  text-decoration: none;
-  transition:
-    background-color var(--transition-hover),
-    color var(--transition-hover);
+.rowLabel {
+  display: inline-block;
+  width: 11ch;
+  color: var(--color-muted);
 }
 
-.link:hover {
-  background-color: var(--color-accent-strong);
-  color: var(--color-text-inverse);
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--color-line);
+}
+
+@media (max-width: 639px) {
+  .rowLabel {
+    display: block;
+    width: auto;
+  }
 }

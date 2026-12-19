@@ -1,27 +1,141 @@
-.card {
-  composes: surface from "../../styles/surface.module.css";
-  composes: focus from "../../styles/scroll.module.css";
-  border-radius: var(--radius-lg);
-  padding: var(--space-box);
-  font-size: var(--font-size-base);
-  display: flex;
-  flex-direction: column;
+.row {
+  border-bottom: 1px solid var(--color-line);
+  interpolate-size: allow-keywords;
 }
 
-.card:hover {
-  box-shadow: var(--shadow-md-hover);
-  color: var(--color-text-hover);
-  transition: all var(--transition-hover);
+/* opens like a drawer where the browser can animate <details>, instantly elsewhere */
+.row::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size var(--duration) var(--ease),
+    content-visibility var(--duration) allow-discrete;
 }
 
-/* takes the free height, so the links and images line up across cards in the same row */
-.description {
-  flex: 1;
+.row[open]::details-content {
+  block-size: auto;
 }
 
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
-  margin: var(--space-md) 0;
+/* title on the left, tags and the +/- on the right; the tags stay there when the row is open */
+.summary {
+  list-style: none;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: var(--space-xl);
+  align-items: center;
+  padding: var(--space-xl) 0;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-h3);
+  line-height: 1.15;
+  transition: color var(--duration-fast);
+}
+
+/* accent while open, and as a preview of that on hover */
+.row[open] .title {
+  color: var(--color-accent);
+}
+
+@media (hover: hover) {
+  .summary:hover .title {
+    color: var(--color-accent);
+  }
+}
+
+.tags {
+  color: var(--color-muted);
+}
+
+/* + when closed, - when open: the vertical bar shrinks along with the drawer */
+.plus {
+  position: relative;
+  width: 28px;
+  height: 28px;
+}
+
+.plus::before,
+.plus::after {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 1px) 4px;
+  background: var(--color-text);
+}
+
+.plus::after {
+  inset: 4px calc(50% - 1px);
+  transition: transform var(--duration) var(--ease);
+}
+
+.row[open] .plus::after {
+  transform: scaleY(0);
+}
+
+.body {
+  padding-bottom: var(--space-2xl);
+}
+
+.text {
+  grid-column: 1 / span 5;
+}
+
+.text p {
+  margin: 0 0 var(--space-lg);
+  color: var(--color-muted);
+}
+
+.tagsBelow {
+  display: none;
+}
+
+.projectLink {
+  color: var(--color-accent);
+  font-size: var(--font-size-ui);
+}
+
+.pictures {
+  grid-column: 7 / -1;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.pictures a {
+  aspect-ratio: 16 / 10;
+}
+
+/* stacked up to iPad landscape, so the screenshots get the full width */
+@media (max-width: 1199px) {
+  .text,
+  .pictures {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 767px) {
+  .summary {
+    grid-template-columns: 1fr auto;
+    gap: var(--space-lg);
+  }
+
+  .tags {
+    display: none;
+  }
+
+  .tagsBelow {
+    display: block;
+  }
+}
+
+@media (max-width: 639px) {
+  .pictures {
+    grid-auto-flow: row;
+  }
 }

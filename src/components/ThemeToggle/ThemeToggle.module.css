@@ -1,0 +1,16 @@
+.square {
+  width: var(--control-height);
+  padding: 0;
+}
+
+.spin {
+  display: grid;
+  animation: spin var(--duration) var(--ease);
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(-90deg);
+    opacity: 0;
+  }
+}

@@ -1,15 +1,19 @@
+export type ProjectId =
+  | "compare-products"
+  | "cadesto"
+  | "dog-app"
+  | "rick-and-morty"
+  | "image-modal"
+  | "cinema-backend";
+
 export type ProjectLinkType = "site" | "repo";
 
-export type ProjectLink = {
-  type: ProjectLinkType;
-  url: string;
-};
+export type ProjectKind = "internship" | "client" | "group" | "mobile" | "backend";
 
 export type Project = {
-  id: number;
-  // always shown; the others only after clicking "show all"
-  featured?: boolean;
-  // without images a placeholder in the theme's colors is shown
+  id: ProjectId;
+  kind: ProjectKind;
+  tech: string[];
   images: string[];
-  links: ProjectLink[];
+  link: { type: ProjectLinkType; url: string };
 };
