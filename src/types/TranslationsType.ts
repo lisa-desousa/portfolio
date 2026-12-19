@@ -38,7 +38,7 @@ export type Translations = {
     heading: string;
     intro: string;
     ecommerce: string;
-    ux: string;
+    stackHeading: string;
   };
   stack: Record<StackCategory, string>;
   projectsHeading: string;

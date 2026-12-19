@@ -15,18 +15,18 @@ export const en: Translations = {
   },
   hero: {
     role: "frontend developer",
-    leadStrong: "React and Next.js, from Figma to launch.",
-    leadRest: "Websites and e-commerce with headless commerce, CMS and SEO.",
+    leadStrong: "Well-versed in the JavaScript ecosystem,",
+    leadRest: "with an eye for UX and a habit of shipping.",
     seeProjects: "see my projects",
     imageAlt: "Screenshot of the compare products feature",
   },
   about: {
-    heading: "I like owning a project from the first sketch to the search ranking.",
+    heading: "A developer who thinks like a user.",
     intro:
-      "Frontend developer focused on the JavaScript ecosystem. Experienced in independently taking projects from idea to launch; from design in Figma and system architecture to development in React/Next.js, deployment and SEO optimization.",
+      "Before I started coding, I studied psychology: how people think, make decisions and behave. Now I build digital products, and that understanding shapes every choice along the way.",
     ecommerce:
-      "Also experienced in modern e-commerce development with headless commerce, CMS solutions and integrations with external systems.",
-    ux: "My interdisciplinary academic background also gives me a particularly good understanding of UX, interaction design and user behavior.",
+      "I have experience independently taking projects from idea to launch; from design in Figma and system architecture to development in React/Next.js, deployment and SEO optimization. I am also experienced in modern e-commerce development with headless commerce, CMS solutions and integrations with external systems.",
+    stackHeading: "stack",
   },
   stack: {
     frontend: "frontend",
@@ -42,7 +42,7 @@ export const en: Translations = {
     "compare-products": {
       title: "Compare Products",
       description:
-        "A feature for an e-commerce site that lets users select up to four products and compare them side by side. Selected products are collected in a sticky bar, and the comparison modal shows price, stock status and specifications, with a toggle to show only differences. Built during an internship with React, TypeScript, CSS and Framer Motion.",
+        "A feature for an e-commerce site that lets users select up to four products and compare them side by side. Selected products are collected in a sticky bar, and the comparison modal shows price, stock status and specifications, with a toggle to show only differences. Built during an internship with React, TypeScript, SCSS modules and Framer Motion.",
     },
     cadesto: {
       title: "Cadesto Fastigheter",
@@ -52,7 +52,7 @@ export const en: Translations = {
     "dog-app": {
       title: "DogApp",
       description:
-        "DogApp is a full-stack application built with React, Express and MySQL, among others. It was made as a group project with the aim of developing collaboration skills and agile methodology.",
+        "DogApp is a full-stack application built with React, Tailwind, Express and MySQL. It was made as a group project with the aim of developing collaboration skills and agile methodology.",
     },
     "rick-and-morty": {
       title: "Rick & Morty App",
@@ -62,7 +62,7 @@ export const en: Translations = {
     "image-modal": {
       title: "Product Image Modal",
       description:
-        "A desktop modal for an e-commerce site that shows product images in a larger size. Clicking an image zooms in, and the zoomed area follows the mouse so users can look at product details up close. Built with React, TypeScript and CSS during an internship.",
+        "A desktop modal for an e-commerce site that shows product images in a larger size. Clicking an image zooms in, and the zoomed area follows the mouse so users can look at product details up close. Built during an internship.",
     },
     "cinema-backend": {
       title: "Backend with Express",

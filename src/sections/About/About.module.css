@@ -21,9 +21,10 @@
   align-self: start;
 }
 
-.ux {
-  margin: 0 0 var(--space-xl);
+.stackHeading {
+  margin: 0 0 var(--space-md);
   font-size: var(--font-size-body-sm);
+  font-weight: 500;
   color: var(--color-muted);
 }
 

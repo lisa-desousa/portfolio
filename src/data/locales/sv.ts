@@ -16,18 +16,18 @@ export const sv: Translations = {
   hero: {
     // \u00AD is a soft hyphen, so the long word can break as "frontend-/utvecklare" when it doesn't fit
     role: "frontend\u00ADutvecklare",
-    leadStrong: "React och Next.js, från Figma till lansering.",
-    leadRest: "Webbplatser och e-handel med headless commerce, CMS och SEO.",
+    leadStrong: "Fördjupad i JavaScript-ekosystemet,",
+    leadRest: "med ett öga för UX och en vana att leverera.",
     seeProjects: "se mina projekt",
     imageAlt: "Skärmbild av funktionen jämför produkter",
   },
   about: {
-    heading: "Jag gillar att driva ett projekt hela vägen, från första skissen till sökresultatet.",
+    heading: "En utvecklare som tänker som en användare.",
     intro:
-      "Frontendutvecklare med fokus på JavaScript-ekosystemet. Erfarenhet av att självständigt driva projekt från idé till lansering; från design i Figma och systemarkitektur till utveckling i React/Next.js, deployment och SEO-optimering.",
+      "Innan jag började koda studerade jag psykologi: hur människor tänker, fattar beslut och beter sig. Nu bygger jag digitala produkter, och den förståelsen formar varje val på vägen.",
     ecommerce:
-      "Har även erfarenhet av modern e-handelsutveckling med headless commerce, CMS-lösningar och integrationer mot externa system.",
-    ux: "Min tvärvetenskapliga akademiska bakgrund ger mig dessutom en särskilt god förståelse för UX, interaktionsdesign och användarbeteenden.",
+      "Jag har erfarenhet av att självständigt driva projekt från idé till lansering; från design i Figma och systemarkitektur till utveckling i React/Next.js, deployment och SEO-optimering. Har även erfarenhet av modern e-handelsutveckling med headless commerce, CMS-lösningar och integrationer mot externa system.",
+    stackHeading: "stack",
   },
   stack: {
     frontend: "frontend",
@@ -43,7 +43,7 @@ export const sv: Translations = {
     "compare-products": {
       title: "Jämför produkter",
       description:
-        "En funktion på en e-handelssajt som låter användaren välja upp till fyra produkter och jämföra dem sida vid sida. Valda produkter samlas i en sticky bar, och jämförelsemodalen visar pris, lagerstatus och specifikationer, med en toggle för att visa endast skillnader. Byggd under en praktik med React, TypeScript, CSS och Framer Motion.",
+        "En funktion på en e-handelssajt som låter användaren välja upp till fyra produkter och jämföra dem sida vid sida. Valda produkter samlas i en sticky bar, och jämförelsemodalen visar pris, lagerstatus och specifikationer, med en toggle för att visa endast skillnader. Byggd under en praktik med React, TypeScript, SCSS modules och Framer Motion.",
     },
     cadesto: {
       title: "Cadesto Fastigheter",
@@ -53,7 +53,7 @@ export const sv: Translations = {
     "dog-app": {
       title: "DogApp",
       description:
-        "DogApp är en fullstack-applikation byggd med bl.a. React, Express och MySQL. Applikationen gjordes som ett grupparbete med syfte att utveckla samarbetsförmåga och agil metodik.",
+        "DogApp är en fullstack-applikation byggd med React, Tailwind, Express och MySQL. Applikationen gjordes som ett grupparbete med syfte att utveckla samarbetsförmåga och agil metodik.",
     },
     "rick-and-morty": {
       title: "Rick & Morty App",
@@ -63,7 +63,7 @@ export const sv: Translations = {
     "image-modal": {
       title: "Produktbildsmodal",
       description:
-        "En modal för desktop på en e-handelssajt som visar produktbilder i större format. Klickar man på bilden zoomas den in, och det inzoomade området följer muspekaren så att användaren kan se produktens detaljer på nära håll. Byggd med React, TypeScript och CSS under en praktik.",
+        "En modal för desktop på en e-handelssajt som visar produktbilder i större format. Klickar man på bilden zoomas den in, och det inzoomade området följer muspekaren så att användaren kan se produktens detaljer på nära håll. Byggd under en praktik.",
     },
     "cinema-backend": {
       title: "Backend med Express",

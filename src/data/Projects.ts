@@ -49,6 +49,6 @@ export const projects: Project[] = [
 
 // the screenshot in the hero's window, and the file name shown in its title bar
 export const heroImage = {
-  src: asset("compare_bar_desktop.webp"),
+  src: asset("compare_modal_desktop.webp"),
   fileName: "compare-products.tsx",
 };

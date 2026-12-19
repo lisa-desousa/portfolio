@@ -16,7 +16,7 @@ export default function About() {
         </div>
 
         <div className={styles.side}>
-          <p className={styles.ux}>{t.about.ux}</p>
+          <h3 className={`mono ${styles.stackHeading}`}>{t.about.stackHeading}</h3>
           <ul className={styles.stack}>
             {stack.map((item) => (
               <li key={item.category}>

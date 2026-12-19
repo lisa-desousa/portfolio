@@ -17,7 +17,8 @@ export default function ProjectCard(props: ProjectCardProps) {
   const alt = t.projectImageAlt(text.title);
 
   return (
-    <details className={styles.row} open={props.open}>
+    // the shared name makes the rows an accordion: opening one closes the one already open
+    <details className={styles.row} name="projects" open={props.open}>
       <summary className={styles.summary}>
         <h3 className={styles.title}>{text.title}</h3>
         <span className={`mono ${styles.tags}`}>{tags}</span>
