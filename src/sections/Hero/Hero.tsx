@@ -1,6 +1,5 @@
-import { fullName } from "../../data/About.ts";
-import { cvFiles } from "../../data/CV.ts";
-import { heroImage } from "../../data/Projects.ts";
+import { cvFiles, fullName } from "../../data/Profile.ts";
+import { featured } from "../../data/Projects.ts";
 import { useLanguage } from "../../i18n/LanguageContext.ts";
 import styles from "./Hero.module.css";
 
@@ -12,7 +11,7 @@ export default function Hero() {
     <section id="top" className={styles.hero}>
       <div className={`wrap grid-12 ${styles.inner}`}>
         <div className={styles.text}>
-          <p className={styles.prompt} aria-hidden="true">
+          <p className={`mono-lg ${styles.prompt}`} aria-hidden="true">
             ${" "}
             <span id="prompt-text" className={styles.command}>
               whoami
@@ -43,15 +42,23 @@ export default function Hero() {
           </div>
         </div>
 
-        <a className={`frame ${styles.window}`} href="#projects" data-intro-step="window">
-          <div className={styles.bar} aria-hidden="true">
+        {/* a mouse shortcut to the projects: the button above already goes there, so it is
+            kept out of the tab order and away from screen readers */}
+        <a
+          className={`frame ${styles.window}`}
+          href="#projects"
+          data-intro-step="window"
+          tabIndex={-1}
+          aria-hidden="true"
+        >
+          <div className={styles.bar}>
             <i />
             <i />
             <i />
-            <span className="mono">{heroImage.fileName}</span>
+            <span className="mono">{featured.id}.tsx</span>
           </div>
           <div className={styles.picture}>
-            <img src={heroImage.src} alt={t.hero.imageAlt} />
+            <img src={featured.images[0]} alt="" />
           </div>
         </a>
       </div>

@@ -32,8 +32,6 @@
 
 .logo {
   margin-right: auto;
-  font-family: var(--font-mono);
-  font-size: var(--font-size-ui-lg);
   text-decoration: none;
   white-space: nowrap;
   transition: color var(--duration-fast);

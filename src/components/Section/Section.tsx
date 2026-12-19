@@ -4,7 +4,6 @@ type SectionProps = {
   id: string;
   // small monospace label above the heading, shown as a path: "about" -> "~/about"
   label?: string;
-  title?: string;
   className?: string;
   children: React.ReactNode;
 };
@@ -19,7 +18,6 @@ export default function Section(props: SectionProps) {
             {props.label.replaceAll(" ", "-")}
           </p>
         )}
-        {props.title && <h2>{props.title}</h2>}
         {props.children}
       </div>
     </section>

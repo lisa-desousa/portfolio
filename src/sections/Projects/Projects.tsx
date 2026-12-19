@@ -8,7 +8,8 @@ export default function Projects() {
   const { t } = useLanguage();
 
   return (
-    <Section id="projects" label={t.sections.projects} title={t.projectsHeading}>
+    <Section id="projects" label={t.sections.projects}>
+      <h2>{t.projectsHeading}</h2>
       <div className={styles.list}>
         {projects.map((project, i) => (
           <ProjectCard key={project.id} {...project} open={i === 0} />

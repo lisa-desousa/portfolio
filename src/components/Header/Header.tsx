@@ -1,10 +1,8 @@
-import { cvDownloadName, cvFiles } from "../../data/CV.ts";
+import { cvDownloadName, cvFiles, handle } from "../../data/Profile.ts";
 import { useLanguage } from "../../i18n/LanguageContext.ts";
 import LanguageToggle from "../LanguageToggle/LanguageToggle.tsx";
 import ThemeToggle from "../ThemeToggle/ThemeToggle.tsx";
 import styles from "./Header.module.css";
-
-const sectionIds = ["about", "projects", "contact"] as const;
 
 export default function Header() {
   const { lang, t } = useLanguage();
@@ -16,14 +14,15 @@ export default function Header() {
         <a className={styles.skip} href="#page">
           {t.skipLink}
         </a>
-        <a className={styles.logo} href="#top">
-          <span className="tilde">~/</span>lisa-desousa
+        <a className={`mono-lg ${styles.logo}`} href="#top">
+          <span className="tilde">~/</span>
+          {handle}
         </a>
 
         <nav className={styles.nav}>
-          {sectionIds.map((id) => (
+          {Object.entries(t.sections).map(([id, label]) => (
             <a key={id} className="link" href={`#${id}`}>
-              {t.sections[id]}
+              {label}
             </a>
           ))}
         </nav>

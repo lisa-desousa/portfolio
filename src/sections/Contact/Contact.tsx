@@ -1,17 +1,22 @@
 import Section from "../../components/Section/Section.tsx";
-import { fullName } from "../../data/About.ts";
-import { contactInfo } from "../../data/ContactInfo.ts";
+import { contactInfo, fullName, handle } from "../../data/Profile.ts";
 import { useLanguage } from "../../i18n/LanguageContext.ts";
 import styles from "./Contact.module.css";
+
+const mailto = `mailto:${contactInfo.email}`;
 
 export default function Contact() {
   const { t } = useLanguage();
 
   const rows = [
-    { label: t.contact.email, href: `mailto:${contactInfo.email}`, text: contactInfo.email },
-    { label: t.contact.phone, href: `tel:${contactInfo.phone}`, text: contactInfo.phoneDisplay },
-    { label: "linkedin", href: contactInfo.linkedin, text: contactInfo.linkedinDisplay, external: true },
-    { label: "github", href: contactInfo.github, text: contactInfo.githubDisplay, external: true },
+    { label: t.contact.email, href: mailto, text: contactInfo.email },
+    {
+      label: t.contact.phone,
+      href: `tel:${contactInfo.phone.replaceAll(" ", "")}`,
+      text: contactInfo.phone,
+    },
+    { label: "linkedin", href: contactInfo.linkedin, text: `in/${handle}`, external: true },
+    { label: "github", href: contactInfo.github, text: handle, external: true },
   ];
 
   return (
@@ -19,12 +24,12 @@ export default function Contact() {
       <p className={styles.big}>
         {t.contact.question}
         <br />
-        <a className="link" href={`mailto:${contactInfo.email}`}>
+        <a className="link" href={mailto}>
           {t.contact.cta}
         </a>
       </p>
 
-      <ul className={styles.rows}>
+      <ul className={`mono-lg ${styles.rows}`}>
         {rows.map((row) => (
           <li key={row.href}>
             <span className={styles.rowLabel}>{row.label}</span>

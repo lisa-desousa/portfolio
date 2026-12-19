@@ -17,8 +17,6 @@
 .prompt {
   min-height: 1.6em;
   margin: 0 0 var(--space-xl);
-  font-family: var(--font-mono);
-  font-size: var(--font-size-ui-lg);
   color: var(--color-muted);
 }
 
@@ -48,7 +46,7 @@
 
 .title {
   font-size: var(--font-size-h1);
-  line-height: 1.04;
+  line-height: var(--line-height-display);
   margin-bottom: var(--space-2xl);
 }
 

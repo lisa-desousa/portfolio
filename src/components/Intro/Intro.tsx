@@ -4,10 +4,8 @@ import "./Intro.css";
 // ms to wait for the fonts before playing anyway, so the page is never left hidden
 const FONT_TIMEOUT = 3000;
 
-/* Intro animation, once per session (index.html decides and sets data-intro on <html>).
-   A terminal prompt types "whoami", the name answers, then the rest of the page comes in.
-   All the animation is in Intro.css; this only starts it once the fonts are ready (the typing is
-   measured in characters of the monospace font) and ends it when the header has come in. */
+// The animation is in Intro.css; this starts it once the fonts are ready (the typing is
+// measured in characters of the monospace font) and ends it when the header has come in.
 export default function Intro() {
   useEffect(() => {
     const root = document.documentElement;

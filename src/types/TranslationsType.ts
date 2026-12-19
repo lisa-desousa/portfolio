@@ -12,15 +12,12 @@ export function isLanguage(value: unknown): value is Language {
 // Words in the nav, labels, tags, links and buttons are lowercase on purpose (part of the design).
 export type Translations = {
   skipLink: string;
-  // names the sv/en button group for screen readers
   language: string;
-  // describes switching to the other language
   switchLanguage: string;
   theme: {
     toDark: string;
     toLight: string;
   };
-  // nav links and the section labels (~/about)
   sections: {
     about: string;
     projects: string;
@@ -28,11 +25,9 @@ export type Translations = {
   };
   hero: {
     role: string;
-    // the bold first sentence, then the rest of the line
     leadStrong: string;
     leadRest: string;
     seeProjects: string;
-    imageAlt: string;
   };
   about: {
     heading: string;

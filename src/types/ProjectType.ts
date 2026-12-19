@@ -8,12 +8,6 @@ export type ProjectId =
 
 export type ProjectLinkType = "site" | "repo";
 
-export type ProjectLink = {
-  type: ProjectLinkType;
-  url: string;
-};
-
-// what kind of project it was; the word is translated in data/locales
 export type ProjectKind = "internship" | "client" | "group" | "mobile" | "backend";
 
 export type Project = {
@@ -21,5 +15,5 @@ export type Project = {
   kind: ProjectKind;
   tech: string[];
   images: string[];
-  links: ProjectLink[];
+  link: { type: ProjectLinkType; url: string };
 };

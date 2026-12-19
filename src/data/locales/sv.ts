@@ -19,7 +19,6 @@ export const sv: Translations = {
     leadStrong: "Fördjupad i JavaScript-ekosystemet,",
     leadRest: "med ett öga för UX och en vana att leverera.",
     seeProjects: "se mina projekt",
-    imageAlt: "Skärmbild av funktionen jämför produkter",
   },
   about: {
     heading: "En utvecklare som tänker som en användare.",

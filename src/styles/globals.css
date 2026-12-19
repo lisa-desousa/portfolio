@@ -8,17 +8,15 @@
 
 html {
   background-color: var(--color-bg);
+  transition: background-color var(--duration);
 }
 
 body {
   margin: 0;
-  background-color: var(--color-bg);
   color: var(--color-text);
   font: 400 var(--font-size-body) / 1.65 var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  transition:
-    background-color var(--duration),
-    color var(--duration);
+  transition: color var(--duration);
 }
 
 img {
@@ -72,23 +70,24 @@ h2 {
   gap: var(--space-xl);
 }
 
-/* small monospace text: labels, tags, contact rows */
-.mono {
+.mono,
+.mono-lg {
   font-family: var(--font-mono);
   font-size: var(--font-size-small);
 }
 
-/* the "~/" in front of paths */
+.mono-lg {
+  font-size: var(--font-size-ui-lg);
+}
+
 .tilde {
   color: var(--color-accent);
   font-weight: 500;
 }
 
-/* Hover effects only apply on devices that can hover, so a tap never leaves one stuck.
-   Controls change color on hover and while pressed, text links draw their underline,
-   larger clickable areas turn accent, and framed images dim slightly. */
+/* Hover effects only apply on devices that can hover, so a tap never leaves one stuck. */
 
-/* text link: the underline draws in on hover, thicker on larger text */
+/* the underline is thicker on larger text */
 .link {
   --underline: max(1px, 0.04em);
   text-decoration: none;
@@ -112,12 +111,10 @@ h2 {
   transition: opacity var(--duration-fast);
 }
 
-/* buttons: one primary (filled accent) and one secondary (outlined) */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-sm);
   height: var(--control-height);
   padding: 0 var(--space-xl);
   border-radius: var(--radius-sm);

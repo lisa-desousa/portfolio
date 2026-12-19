@@ -18,7 +18,6 @@ export const en: Translations = {
     leadStrong: "Well-versed in the JavaScript ecosystem,",
     leadRest: "with an eye for UX and a habit of shipping.",
     seeProjects: "see my projects",
-    imageAlt: "Screenshot of the compare products feature",
   },
   about: {
     heading: "A developer who thinks like a user.",

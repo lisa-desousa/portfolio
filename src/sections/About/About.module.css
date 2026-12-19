@@ -28,7 +28,6 @@
   color: var(--color-muted);
 }
 
-/* tools on the left, lowercase category on the right, lines between */
 .stack {
   list-style: none;
   margin: 0;

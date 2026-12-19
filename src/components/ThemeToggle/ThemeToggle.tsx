@@ -37,11 +37,10 @@ export default function ThemeToggle() {
     saveSetting("theme", next);
   }
 
-  // the icon shows the theme you switch TO
   return (
     <button
       type="button"
-      className={styles.toggle}
+      className={`btn btn-secondary ${styles.square}`}
       aria-label={label}
       title={label}
       onClick={toggle}

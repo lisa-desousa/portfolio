@@ -9,7 +9,7 @@ export default function LanguageToggle() {
   const { lang, setLang, t } = useLanguage();
 
   return (
-    <div className={styles.toggle} role="group" aria-label={t.language}>
+    <div className={`mono ${styles.toggle}`} role="group" aria-label={t.language}>
       {languages.map((code) => (
         <button
           key={code}
